@@ -1,0 +1,290 @@
+{
+  "draft-hero-pavilion.jpg": {
+    "width": 1344,
+    "height": 756,
+    "widths": [
+      480,
+      768,
+      1024,
+      1344
+    ],
+    "avif": {
+      "480": "assets/optimized/draft-hero-pavilion-480.avif",
+      "768": "assets/optimized/draft-hero-pavilion-768.avif",
+      "1024": "assets/optimized/draft-hero-pavilion-1024.avif",
+      "1344": "assets/optimized/draft-hero-pavilion-1344.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/draft-hero-pavilion-480.webp",
+      "768": "assets/optimized/draft-hero-pavilion-768.webp",
+      "1024": "assets/optimized/draft-hero-pavilion-1024.webp",
+      "1344": "assets/optimized/draft-hero-pavilion-1344.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/draft-hero-pavilion-480.jpg",
+      "768": "assets/optimized/draft-hero-pavilion-768.jpg",
+      "1024": "assets/optimized/draft-hero-pavilion-1024.jpg",
+      "1344": "assets/optimized/draft-hero-pavilion-1344.jpg"
+    },
+    "sourceBytes": 752453,
+    "sourceMtime": 1798118002023
+  },
+  "draft-kaleici-interior.jpg": {
+    "width": 864,
+    "height": 1152,
+    "widths": [
+      480,
+      768,
+      864
+    ],
+    "avif": {
+      "480": "assets/optimized/draft-kaleici-interior-480.avif",
+      "768": "assets/optimized/draft-kaleici-interior-768.avif",
+      "864": "assets/optimized/draft-kaleici-interior-864.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/draft-kaleici-interior-480.webp",
+      "768": "assets/optimized/draft-kaleici-interior-768.webp",
+      "864": "assets/optimized/draft-kaleici-interior-864.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/draft-kaleici-interior-480.jpg",
+      "768": "assets/optimized/draft-kaleici-interior-768.jpg",
+      "864": "assets/optimized/draft-kaleici-interior-864.jpg"
+    },
+    "sourceBytes": 677078,
+    "sourceMtime": 1798118002056
+  },
+  "draft-kargicak-section.jpg": {
+    "width": 1152,
+    "height": 864,
+    "widths": [
+      480,
+      768,
+      1024,
+      1152
+    ],
+    "avif": {
+      "480": "assets/optimized/draft-kargicak-section-480.avif",
+      "768": "assets/optimized/draft-kargicak-section-768.avif",
+      "1024": "assets/optimized/draft-kargicak-section-1024.avif",
+      "1152": "assets/optimized/draft-kargicak-section-1152.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/draft-kargicak-section-480.webp",
+      "768": "assets/optimized/draft-kargicak-section-768.webp",
+      "1024": "assets/optimized/draft-kargicak-section-1024.webp",
+      "1152": "assets/optimized/draft-kargicak-section-1152.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/draft-kargicak-section-480.jpg",
+      "768": "assets/optimized/draft-kargicak-section-768.jpg",
+      "1024": "assets/optimized/draft-kargicak-section-1024.jpg",
+      "1152": "assets/optimized/draft-kargicak-section-1152.jpg"
+    },
+    "sourceBytes": 533968,
+    "sourceMtime": 1798118002029
+  },
+  "draft-oba-facade.jpg": {
+    "width": 1152,
+    "height": 864,
+    "widths": [
+      480,
+      768,
+      1024,
+      1152
+    ],
+    "avif": {
+      "480": "assets/optimized/draft-oba-facade-480.avif",
+      "768": "assets/optimized/draft-oba-facade-768.avif",
+      "1024": "assets/optimized/draft-oba-facade-1024.avif",
+      "1152": "assets/optimized/draft-oba-facade-1152.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/draft-oba-facade-480.webp",
+      "768": "assets/optimized/draft-oba-facade-768.webp",
+      "1024": "assets/optimized/draft-oba-facade-1024.webp",
+      "1152": "assets/optimized/draft-oba-facade-1152.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/draft-oba-facade-480.jpg",
+      "768": "assets/optimized/draft-oba-facade-768.jpg",
+      "1024": "assets/optimized/draft-oba-facade-1024.jpg",
+      "1152": "assets/optimized/draft-oba-facade-1152.jpg"
+    },
+    "sourceBytes": 654952,
+    "sourceMtime": 1798118001982
+  },
+  "draft-studio-axon.jpg": {
+    "width": 1152,
+    "height": 864,
+    "widths": [
+      480,
+      768,
+      1024,
+      1152
+    ],
+    "avif": {
+      "480": "assets/optimized/draft-studio-axon-480.avif",
+      "768": "assets/optimized/draft-studio-axon-768.avif",
+      "1024": "assets/optimized/draft-studio-axon-1024.avif",
+      "1152": "assets/optimized/draft-studio-axon-1152.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/draft-studio-axon-480.webp",
+      "768": "assets/optimized/draft-studio-axon-768.webp",
+      "1024": "assets/optimized/draft-studio-axon-1024.webp",
+      "1152": "assets/optimized/draft-studio-axon-1152.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/draft-studio-axon-480.jpg",
+      "768": "assets/optimized/draft-studio-axon-768.jpg",
+      "1024": "assets/optimized/draft-studio-axon-1024.jpg",
+      "1152": "assets/optimized/draft-studio-axon-1152.jpg"
+    },
+    "sourceBytes": 553223,
+    "sourceMtime": 1798118002064
+  },
+  "project-aegean-courtyard.jpg": {
+    "width": 1152,
+    "height": 864,
+    "widths": [
+      480,
+      768,
+      1024,
+      1152
+    ],
+    "avif": {
+      "480": "assets/optimized/project-aegean-courtyard-480.avif",
+      "768": "assets/optimized/project-aegean-courtyard-768.avif",
+      "1024": "assets/optimized/project-aegean-courtyard-1024.avif",
+      "1152": "assets/optimized/project-aegean-courtyard-1152.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/project-aegean-courtyard-480.webp",
+      "768": "assets/optimized/project-aegean-courtyard-768.webp",
+      "1024": "assets/optimized/project-aegean-courtyard-1024.webp",
+      "1152": "assets/optimized/project-aegean-courtyard-1152.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/project-aegean-courtyard-480.jpg",
+      "768": "assets/optimized/project-aegean-courtyard-768.jpg",
+      "1024": "assets/optimized/project-aegean-courtyard-1024.jpg",
+      "1152": "assets/optimized/project-aegean-courtyard-1152.jpg"
+    },
+    "sourceBytes": 827706,
+    "sourceMtime": 1798118001994
+  },
+  "project-atelier-interior.jpg": {
+    "width": 1152,
+    "height": 864,
+    "widths": [
+      480,
+      768,
+      1024,
+      1152
+    ],
+    "avif": {
+      "480": "assets/optimized/project-atelier-interior-480.avif",
+      "768": "assets/optimized/project-atelier-interior-768.avif",
+      "1024": "assets/optimized/project-atelier-interior-1024.avif",
+      "1152": "assets/optimized/project-atelier-interior-1152.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/project-atelier-interior-480.webp",
+      "768": "assets/optimized/project-atelier-interior-768.webp",
+      "1024": "assets/optimized/project-atelier-interior-1024.webp",
+      "1152": "assets/optimized/project-atelier-interior-1152.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/project-atelier-interior-480.jpg",
+      "768": "assets/optimized/project-atelier-interior-768.jpg",
+      "1024": "assets/optimized/project-atelier-interior-1024.jpg",
+      "1152": "assets/optimized/project-atelier-interior-1152.jpg"
+    },
+    "sourceBytes": 649701,
+    "sourceMtime": 1798118002014
+  },
+  "project-bosphorus-villa.jpg": {
+    "width": 1152,
+    "height": 864,
+    "widths": [
+      480,
+      768,
+      1024,
+      1152
+    ],
+    "avif": {
+      "480": "assets/optimized/project-bosphorus-villa-480.avif",
+      "768": "assets/optimized/project-bosphorus-villa-768.avif",
+      "1024": "assets/optimized/project-bosphorus-villa-1024.avif",
+      "1152": "assets/optimized/project-bosphorus-villa-1152.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/project-bosphorus-villa-480.webp",
+      "768": "assets/optimized/project-bosphorus-villa-768.webp",
+      "1024": "assets/optimized/project-bosphorus-villa-1024.webp",
+      "1152": "assets/optimized/project-bosphorus-villa-1152.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/project-bosphorus-villa-480.jpg",
+      "768": "assets/optimized/project-bosphorus-villa-768.jpg",
+      "1024": "assets/optimized/project-bosphorus-villa-1024.jpg",
+      "1152": "assets/optimized/project-bosphorus-villa-1152.jpg"
+    },
+    "sourceBytes": 716894,
+    "sourceMtime": 1798118002087
+  },
+  "project-cultural-museum.jpg": {
+    "width": 864,
+    "height": 1152,
+    "widths": [
+      480,
+      768,
+      864
+    ],
+    "avif": {
+      "480": "assets/optimized/project-cultural-museum-480.avif",
+      "768": "assets/optimized/project-cultural-museum-768.avif",
+      "864": "assets/optimized/project-cultural-museum-864.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/project-cultural-museum-480.webp",
+      "768": "assets/optimized/project-cultural-museum-768.webp",
+      "864": "assets/optimized/project-cultural-museum-864.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/project-cultural-museum-480.jpg",
+      "768": "assets/optimized/project-cultural-museum-768.jpg",
+      "864": "assets/optimized/project-cultural-museum-864.jpg"
+    },
+    "sourceBytes": 635172,
+    "sourceMtime": 1798118002047
+  },
+  "project-timber-office.jpg": {
+    "width": 864,
+    "height": 1152,
+    "widths": [
+      480,
+      768,
+      864
+    ],
+    "avif": {
+      "480": "assets/optimized/project-timber-office-480.avif",
+      "768": "assets/optimized/project-timber-office-768.avif",
+      "864": "assets/optimized/project-timber-office-864.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/project-timber-office-480.webp",
+      "768": "assets/optimized/project-timber-office-768.webp",
+      "864": "assets/optimized/project-timber-office-864.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/project-timber-office-480.jpg",
+      "768": "assets/optimized/project-timber-office-768.jpg",
+      "864": "assets/optimized/project-timber-office-864.jpg"
+    },
+    "sourceBytes": 765661,
+    "sourceMtime": 1798118002073
+  }
+}

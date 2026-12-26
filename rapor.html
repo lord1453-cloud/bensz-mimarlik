@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bensz Mimarlık — 30 Site Analiz Raporu, Renk Sistemi &amp; Yayın Rehberi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23181715'/%3E%3Crect x='3' y='3' width='22' height='22' fill='none' stroke='%23F5F2EB' stroke-width='1.5'/%3E%3Cpath d='M3 14H18C20.5 14 22.5 12 22.5 9.5C22.5 7 20.5 5 18 5' fill='none' stroke='%23C98A63' stroke-width='1.6'/%3E%3Cpath d='M10 3V25' stroke='%23F5F2EB' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .report-hero { padding-top: calc(var(--header-height) + 3.5rem); padding-bottom: 3rem; border-bottom: 1px solid var(--border-hairline); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-hairline); border-left: 1px solid var(--border-hairline); margin-top: 2rem; }
+    .kpi-box { padding: 1.5rem; border-right: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); background: var(--bg-secondary); }
+    .kpi-box strong { display: block; font-family: var(--font-display); font-size: 2.5rem; font-weight: 500; line-height: 1.1; margin-top: 0.3rem; }
+    .palette-cluster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .cluster-card { border: 1px solid var(--border-hairline); background: var(--bg-secondary); padding: 1.75rem; }
+    .swatch-row { display: flex; gap: 0.5rem; margin-block: 1rem; }
+    .swatch-chip { flex: 1; height: 48px; border: 1px solid var(--border-strong); position: relative; }
+    .swatch-chip span { position: absolute; bottom: 4px; left: 6px; font-family: var(--font-mono); font-size: 0.62rem; padding: 1px 4px; background: rgba(24,23,21,0.75); color: #FAF8F4; }
+    .sites-table-wrap { overflow-x: auto; border: 1px solid var(--border-hairline); background: var(--bg-secondary); margin-top: 1.5rem; }
+    .sites-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 820px; }
+    .sites-table th, .sites-table td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
+    .sites-table th { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); background: var(--bg-elevated); }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .guide-card { border: 1px solid var(--border-hairline); background: var(--bg-secondary); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .guide-card h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; }
+    .guide-card ol, .guide-card ul { padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .tag-pill { display: inline-block; font-family: var(--font-mono); font-size: 0.65rem; border: 1px solid var(--border-strong); padding: 0.2rem 0.55rem; width: fit-content; color: var(--accent); }
+    @media (max-width: 900px) {
+      .kpi-strip, .palette-cluster-grid, .guide-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-wordmark">
+          <strong>BENSZ ANALİZ RAPORU</strong>
+          <span>30 Mimarlık Sitesi · Renk &amp; Yayın</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span aria-hidden="true">◐</span>
+          <span id="themeLabel">Gece Modu</span>
+        </button>
+        <a href="index.html" class="btn-outline-sm">← Ana Siteye Dön</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="report-hero">
+      <div class="container">
+        <span class="mono-label">Dijital Mimari Benchmark · 2025–2026</span>
+        <h1 class="display-title" style="font-size:clamp(2.4rem, 5vw, 4.2rem); margin-top:0.5rem;">
+          30 Mimarlık Sitesi Analizi, <em>Renk Psikolojisi</em> &amp; Ücretsiz Yayın Rehberi
+        </h1>
+        <p style="max-width:65ch; color:var(--text-secondary); margin-top:1rem;">
+          Küresel ikonlar, Awwwards ödüllü butik stüdyolar ve Türkiye’nin lider mimarlık ofislerinden oluşan 30 gerçek web sitesi incelendi. Bensz Mimarlık için en yüksek rağbet gören yerleşim, tipografi ve renk paleti bu verilere göre kurgulandı.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-box"><span class="mono-label">İncelenen Site</span><strong>30</strong></div>
+          <div class="kpi-box"><span class="mono-label">Saf Monokrom Oranı</span><strong>%40</strong></div>
+          <div class="kpi-box"><span class="mono-label">Sıcak Minimalizm (Lider Trend)</span><strong>%37</strong></div>
+          <div class="kpi-box"><span class="mono-label">Yayın &amp; Hosting Maliyeti</span><strong>0 TL</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <span class="mono-label">Bölüm 01 / Renk Dağılım Analizi</span>
+        <h2 class="display-title section-title">30 Sitede Baskın <em>4 Renk Kümesi</em></h2>
+        <div class="palette-cluster-grid">
+          <div class="cluster-card">
+            <span class="tag-pill">%40 · 12 SİTE · KURUMSAL ARŞİV</span>
+            <h3 class="display-title" style="font-size:1.75rem; margin-top:0.6rem;">Saf Monokrom (White Cube)</h3>
+            <div class="swatch-row">
+              <div class="swatch-chip" style="background:#FFFFFF;"><span>#FFFFFF</span></div>
+              <div class="swatch-chip" style="background:#E5E5E5;"><span>#E5E5E5</span></div>
+              <div class="swatch-chip" style="background:#777777;"><span>#777777</span></div>
+              <div class="swatch-chip" style="background:#000000;"><span>#000000</span></div>
+            </div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">
+              David Chipperfield, Tabanlıoğlu, SANAA, Herzog &amp; de Meuron, OMA. Büyük kamusal ihalelerde otorite sağlar; ancak özel villa ve konut müşterileri için mesafeli olabilir.
+            </p>
+          </div>
+
+          <div class="cluster-card" style="border-color:var(--accent);">
+            <span class="tag-pill">%37 · 11 SİTE · BENSZ MİMARLIK SEÇİMİ ★</span>
+            <h3 class="display-title" style="font-size:1.75rem; margin-top:0.6rem;">Sıcak Organik Minimalizm (Traverten &amp; Tunç)</h3>
+            <div class="swatch-row">
+              <div class="swatch-chip" style="background:#F5F2EB;"><span>#F5F2EB</span></div>
+              <div class="swatch-chip" style="background:#DFD6C7;"><span>#DFD6C7</span></div>
+              <div class="swatch-chip" style="background:#A66E4E;"><span>#A66E4E</span></div>
+              <div class="swatch-chip" style="background:#181715;"><span>#181715</span></div>
+            </div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">
+              Olson Kundig, Norm Architects, Vincent Van Duysen, Studio Mumbai, John Pawson, Autoban. 2025–2026’da müşteri güveni ve estetik beğeni açısından en çok rağbet gören yaklaşımdır.
+            </p>
+          </div>
+
+          <div class="cluster-card">
+            <span class="tag-pill">%13 · 4 SİTE · TİYATRAL GALERİ</span>
+            <h3 class="display-title" style="font-size:1.75rem; margin-top:0.6rem;">Koyu Bazalt &amp; Sinematik Mod</h3>
+            <div class="swatch-row">
+              <div class="swatch-chip" style="background:#141311;"><span>#141311</span></div>
+              <div class="swatch-chip" style="background:#24211D;"><span>#24211D</span></div>
+              <div class="swatch-chip" style="background:#C98A63;"><span>#C98A63</span></div>
+              <div class="swatch-chip" style="background:#F2EFE9;"><span>#F2EFE9</span></div>
+            </div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">
+              Zaha Hadid, Emre Arolat (koyu mod), MAD Architects. Bensz Mimarlık sitesinde üst sağdaki <strong>“Gece Modu”</strong> düğmesiyle bu deneyim de entegre edilmiştir.
+            </p>
+          </div>
+
+          <div class="cluster-card">
+            <span class="tag-pill">%10 · 3 SİTE · SİNYAL VURGULU</span>
+            <h3 class="display-title" style="font-size:1.75rem; margin-top:0.6rem;">İsviçre Nötr + Tek Vurgu Rengi</h3>
+            <div class="swatch-row">
+              <div class="swatch-chip" style="background:#FAFAFA;"><span>#FAFAFA</span></div>
+              <div class="swatch-chip" style="background:#D9D9D9;"><span>#D9D9D9</span></div>
+              <div class="swatch-chip" style="background:#E85D2A;"><span>#E85D2A</span></div>
+              <div class="swatch-chip" style="background:#111111;"><span>#111111</span></div>
+            </div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">
+              BIG, Foster + Partners (Industrial), Yazgan Design. Projeleri kategori rozetleriyle ayrıştırmak için nötr zemine tek bir canlı vurgu ekler.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <div>
+            <span class="mono-label">Bölüm 02 / 30 Mimarlık Ofisi Karşılaştırma Tablosu</span>
+            <h2 class="display-title section-title">İncelenen <em>30 Web Sitesi</em></h2>
+          </div>
+          <div class="filter-tabs" id="reportFilter">
+            <button class="filter-btn is-active" type="button" data-group="all">Tümü (30)</button>
+            <button class="filter-btn" type="button" data-group="global">Küresel (10)</button>
+            <button class="filter-btn" type="button" data-group="boutique">Butik &amp; Ödüllü (12)</button>
+            <button class="filter-btn" type="button" data-group="turkey">Türkiye (8)</button>
+          </div>
+        </div>
+
+        <div class="sites-table-wrap">
+          <table class="sites-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Stüdyo &amp; Alan Adı</th>
+                <th>Kategori</th>
+                <th>Renk Paleti</th>
+                <th>Yerleşim &amp; Tipografi Özeti</th>
+              </tr>
+            </thead>
+            <tbody id="sitesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <span class="mono-label">Bölüm 03 / Sıfır Maliyetle Yayın &amp; Alan Adı</span>
+        <h2 class="display-title section-title">Nasıl Yayınlarım &amp; <em>Ücretsiz Domain</em> Nasıl Alırım?</h2>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="tag-pill">YAYINLAMA · EN HIZLI</span>
+            <h3>1. Netlify Drop (15 Sn)</h3>
+            <ol>
+              <li><strong>app.netlify.com/drop</strong> sayfasını açın.</li>
+              <li>Masaüstündeki <code>bensz mimarlık</code> klasörünü tarayıcıya sürükleyip bırakın.</li>
+              <li>Ücretsiz HTTPS sertifikalı canlı adresiniz anında hazır olur.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <span class="tag-pill">YAYINLAMA · SINIRSIZ TRAFİK</span>
+            <h3>2. Cloudflare Pages</h3>
+            <ol>
+              <li><strong>dash.cloudflare.com</strong> üzerinden ücretsiz hesap oluşturun.</li>
+              <li><em>Workers &amp; Pages → Create → Direct Upload</em> ile klasörü yükleyin.</li>
+              <li>Sınırsız trafikle <code>benszmimarlik.pages.dev</code> adresi alın.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <span class="tag-pill">YAYINLAMA · OTOMATİK</span>
+            <h3>3. GitHub Pages &amp; Vercel</h3>
+            <ol>
+              <li>Klasörü ücretsiz bir GitHub deposuna yükleyin (Git sisteminizde kurulu).</li>
+              <li>GitHub Pages veya Vercel’i depoya bağlayın.</li>
+              <li>Her güncellemede siteniz otomatik olarak yeniden yayınlanır.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <span class="tag-pill">DOMAIN · %100 ÜCRETSİZ</span>
+            <h3>Alt Alan Adları &amp; eu.org</h3>
+            <ul>
+              <li><strong>Anında &amp; Kesintisiz:</strong> <code>.pages.dev</code>, <code>.vercel.app</code>, <code>.netlify.app</code>, <code>.github.io</code>.</li>
+              <li><strong>eu.org:</strong> <code>nic.eu.org</code> üzerinden süresiz ücretsiz (manuel onay birkaç hafta-ay sürer).</li>
+              <li><strong>is-a.dev / pp.ua:</strong> Geliştirici veya bireysel projeler için ücretsiz ancak kurumsal müşteri algısı düşüktür.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <span class="tag-pill">DOMAIN · ÖĞRENCİLER İÇİN</span>
+            <h3>GitHub Student Pack (1 Yıl)</h3>
+            <ul>
+              <li><code>education.github.com/pack</code> sayfasından <code>.edu.tr</code> e-postasıyla doğrulama yapın.</li>
+              <li>Namecheap üzerinden <strong>1 yıl ücretsiz <code>.me</code></strong> veya <code>.tech</code> alan adı + SSL kazanın.</li>
+              <li>İlk yıl sonunda yenileme ücreti ödememek için otomatik yenilemeyi kapatabilirsiniz.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card" style="border-color:var(--accent);">
+            <span class="tag-pill">KURUMSAL TAVSİYE · TRABİS</span>
+            <h3>Belgesiz .com.tr (~100-350 TL/Yıl)</h3>
+            <ul>
+              <li>TRABİS sayesinde artık <strong>evraksız</strong> ve dakikalar içinde alınabilir.</li>
+              <li>Domaini alıp ücretsiz Cloudflare Pages’e bağladığınızda hosting maliyeti <strong>0 TL</strong> kalır.</li>
+              <li>Mimarlık ofisi müşterileri için en güvenilir alan adıdır.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SITES = [
+      { n: 1, name: 'BIG — Bjarke Ingels Group', url: 'big.dk', group: 'global', gLabel: 'Küresel', colors: '#FFFFFF · #111111 · Renkli İkon', desc: 'Veritabanı matrisi, renk kodlu proje rozetleri, Everett sans' },
+      { n: 2, name: 'Foster + Partners', url: 'fosterandpartners.com', group: 'global', gLabel: 'Küresel', colors: '#FAFAFA · Gece Mavisi · Turuncu', desc: 'Kurumsal modüler ızgara, Akzidenz-Grotesk çizgisi' },
+      { n: 3, name: 'Snøhetta', url: 'snohetta.com', group: 'global', gLabel: 'Küresel', colors: '#F5F5F3 · Toprak · Kömür', desc: 'Fotoğraf liderlikli akış, özel Dovre Social fontu' },
+      { n: 4, name: 'Zaha Hadid Architects', url: 'zha.com', group: 'global', gLabel: 'Küresel', colors: '#0E0E0E · Koyu Gri · #FFFFFF', desc: 'Tam ekran parametrik arşiv, özel Zaha Hadid Sans' },
+      { n: 5, name: 'Herzog & de Meuron', url: 'herzogdemeuron.com', group: 'global', gLabel: 'Küresel', colors: '#F2F2F2 · Gri Skala · #000000', desc: 'Etiket filtreli araştırma makinesi, İsviçre tipografisi' },
+      { n: 6, name: 'OMA', url: 'oma.eu', group: 'global', gLabel: 'Küresel', colors: '#E8E8E8 · #111111 (Sıfır Renk)', desc: 'Çift modlu arşiv + ham veri akışı, işlevsel sans' },
+      { n: 7, name: 'David Chipperfield', url: 'davidchipperfield.com', group: 'global', gLabel: 'Küresel', colors: '#FFFFFF · #000000', desc: 'Katı monokrom ızgara, özel DCA Monument Grotesk' },
+      { n: 8, name: 'Renzo Piano (RPBW)', url: 'rpbw.com', group: 'global', gLabel: 'Küresel', colors: '#F9F9F7 · Nötr Gri · Kömür', desc: 'Eskiz ve ışık odaklı modüler yapı, teknik sans' },
+      { n: 9, name: 'SANAA', url: 'sanaa.co.jp', group: 'global', gLabel: 'Küresel', colors: '#FFFFFF · Soluk Gri', desc: 'Ağırlıksız geniş negatif boşluklar, ince sans' },
+      { n: 10, name: 'MAD Architects', url: 'i-mad.com', group: 'global', gLabel: 'Küresel', colors: '#121212 · #FFFFFF · Mercan', desc: 'Akışkan video sahneler, yüksek kontrast sunum' },
+      { n: 11, name: 'Kengo Kuma (KKAA)', url: 'kkaa.co.jp', group: 'boutique', gLabel: 'Butik', colors: '#FFFFFF · Kömür · Ahşap/Taş', desc: 'Galeri duvarı beyazı, dokunsal malzeme fotoğrafları' },
+      { n: 12, name: 'John Pawson', url: 'johnpawson.com', group: 'boutique', gLabel: 'Butik', colors: '#F7F6F2 · #E5E5E3 · Tebeşir', desc: 'Manastır sadeliği (Whitescale), minimal oranlar' },
+      { n: 13, name: 'Selldorf Architects', url: 'selldorf.com', group: 'boutique', gLabel: 'Butik', colors: '#FFFFFF · Koyu Gri', desc: 'Geniş boşluklu editoryal indeks, sakin tipografi' },
+      { n: 14, name: 'Studio Mumbai', url: 'studiomumbai.com', group: 'boutique', gLabel: 'Butik', colors: '#EFE9E0 · Kil · Ham Ahşap', desc: 'Organik brütalizm, zanaat süreci hikâyesi' },
+      { n: 15, name: 'Olson Kundig', url: 'olsonkundig.com', group: 'boutique', gLabel: 'Butik', colors: '#EFECE6 · #C8B195 · #3A2E2B', desc: 'Sinematik kırsal/endüstriyel editoryal, meta veri satırları' },
+      { n: 16, name: 'Norm Architects', url: 'normcph.com', group: 'boutique', gLabel: 'Butik', colors: '#F4F1EA · Kum · Ceviz · Kömür', desc: 'Yavaş tempolu İskandinav lüksü, zarif serif + sans' },
+      { n: 17, name: 'Vincent Van Duysen', url: 'vincentvanduysen.com', group: 'boutique', gLabel: 'Butik', colors: '#F3EFE9 · Sıva · Arduvaz · Zeytin', desc: 'Anıtsal görsel günlük, malzeme merkezli dinginlik' },
+      { n: 18, name: 'Dorte Mandrup', url: 'dortemandrup.dk', group: 'boutique', gLabel: 'Butik', colors: '#F7F7F5 · #191919 · 1px Çizgi', desc: 'İskandinav keskinliği, jilet inceliğinde ızgara çizgileri' },
+      { n: 19, name: 'Kéré Architecture', url: 'kerearchitecture.com', group: 'boutique', gLabel: 'Butik', colors: '#F5EFE6 · Toprak · Kömür', desc: 'Eskiz katmanlı editoryal ızgara, malzeme odaklı' },
+      { n: 20, name: 'Valerio Olgiati', url: 'olgiati.ch', group: 'boutique', gLabel: 'Butik', colors: '#FFFFFF · #000000 (Sert)', desc: 'Monolitik brütalist boşluk, keskin kontrast' },
+      { n: 21, name: 'RCR Arquitectes', url: 'rcrarquitectes.es', group: 'boutique', gLabel: 'Butik', colors: '#2A2421 · Corten · Gölge', desc: 'Atmosferik saydam katmanlar, şiirsel sunum' },
+      { n: 22, name: 'Sou Fujimoto', url: 'sou-fujimoto.net', group: 'boutique', gLabel: 'Butik', colors: '#FFFFFF · Açık Gri', desc: 'Şeffaf "aradalık" boşluğu, hafif tipografi' },
+      { n: 23, name: 'Tabanlıoğlu Mimarlık', url: 'tabanlioglu.com', group: 'turkey', gLabel: 'Türkiye', colors: '#FFFFFF · #000000', desc: 'Kategori/konum filtreli kurumsal portfolyo arşivi' },
+      { n: 24, name: 'EAA — Emre Arolat', url: 'emrearolat.com', group: 'turkey', gLabel: 'Türkiye', colors: '#181818 · #FFFFFF · Taş', desc: 'Müze atmosferinde tam ekran anlatım, ödüllü tipografi' },
+      { n: 25, name: 'GAD Architecture', url: 'gadarchitecture.com', group: 'turkey', gLabel: 'Türkiye', colors: '#FFFFFF · #111111', desc: 'Deneysel strüktür ve kentsel proje vitrini' },
+      { n: 26, name: 'Erginoğlu & Çalışlar', url: 'e-c.com.tr', group: 'turkey', gLabel: 'Türkiye', colors: '#FFFFFF · #777777 · #1A1A1A', desc: 'Beyaz küp galeri düzeni, net teknik bilgi' },
+      { n: 27, name: 'Autoban', url: 'autoban212.com', group: 'turkey', gLabel: 'Türkiye', colors: '#F6F4EF · Kömür · Taş Grisi', desc: 'Duyusal iç mekân hikâyeciliği, editoryal şıklık' },
+      { n: 28, name: 'DB Architects', url: 'dbarchitects.com.tr', group: 'turkey', gLabel: 'Türkiye', colors: '#FFFFFF · Koyu Gri · #000000', desc: 'Yarışma ve kamu yapıları dizini, teknik künye' },
+      { n: 29, name: 'Salon Alper Derinboğaz', url: 'alperderinbogaz.com', group: 'turkey', gLabel: 'Türkiye', colors: '#141414 · #F5F5F5', desc: 'Avangard mekân araştırmaları ve dijital fabrikasyon' },
+      { n: 30, name: 'Yazgan Tasarım Mimarlık', url: 'yazgandesign.com', group: 'turkey', gLabel: 'Türkiye', colors: '#FAFAFA · Siyah + Proje Rengi', desc: 'Esnek matris ızgara ve projeye özel renk vurguları' }
+    ];
+
+    const tbody = document.getElementById('sitesTableBody');
+    const renderRows = (group = 'all') => {
+      const list = group === 'all' ? SITES : SITES.filter(s => s.group === group);
+      tbody.innerHTML = list.map(s => `
+        <tr>
+          <td class="mono-label">${String(s.n).padStart(2, '0')}</td>
+          <td><strong>${s.name}</strong><br><span class="mono-label">${s.url}</span></td>
+          <td>${s.gLabel}</td>
+          <td><span class="mono-label" style="color:var(--text-primary);">${s.colors}</span></td>
+          <td style="color:var(--text-secondary);">${s.desc}</td>
+        </tr>
+      `).join('');
+    };
+    renderRows('all');
+
+    document.querySelectorAll('#reportFilter .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#reportFilter .filter-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderRows(btn.dataset.group);
+      });
+    });
+
+    const toggleBtn = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    toggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      label.textContent = next === 'dark' ? 'Gündüz Modu' : 'Gece Modu';
+    });
+  </script>
+</body>
+</html>

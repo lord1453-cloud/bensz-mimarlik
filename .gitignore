@@ -1,0 +1,17 @@
+node_modules/
+
+# yerel ayarlar ve gizli dosyalar
+.env
+.env.*
+*.local
+
+# loglar
+*.log
+npm-debug.log*
+
+# isletim sistemi / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

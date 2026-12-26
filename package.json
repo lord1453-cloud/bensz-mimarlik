@@ -1,0 +1,19 @@
+{
+  "name": "bensz-mimarlik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bensz Mimarlık — özel yönetim stüdyosu ve herkese açık statik yayın paketi",
+  "scripts": {
+    "assets": "node scripts/optimize-assets.cjs",
+    "build": "node scripts/optimize-assets.cjs && node scripts/build-public-site.cjs",
+    "build:html": "node scripts/build-public-site.cjs",
+    "serve": "node scripts/serve.cjs yayin 8787",
+    "serve:root": "node scripts/serve.cjs . 8788",
+    "verify": "node scripts/verify-build.cjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "sharp": "^0.35.6"
+  }
+}

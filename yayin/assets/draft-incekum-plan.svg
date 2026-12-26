@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" width="1000" height="750">
+  <defs>
+    <pattern id="paperGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E5DFD2" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="rockHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#8C8478" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="timberGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#A66E4E" stroke-width="0.6" stroke-opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="750" fill="#F5F2EB"/>
+  <rect x="42" y="42" width="916" height="666" fill="url(#paperGrid)"/>
+  <rect x="42" y="42" width="916" height="666" fill="none" stroke="#CFC7B8" stroke-width="1"/>
+
+  <!-- Plate Divider Hairline -->
+  <line x1="42" y1="358" x2="958" y2="358" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="8 4"/>
+
+  <!-- ===================================================== -->
+  <!-- TOP HALF: LONGITUDINAL SECTION AA (KESIT)             -->
+  <!-- ===================================================== -->
+  <!-- Sky & Sea Horizon -->
+  <line x1="760" y1="292" x2="958" y2="292" stroke="#6E8285" stroke-width="1.2"/>
+  <g stroke="#8CA0A3" stroke-width="0.75" opacity="0.7">
+    <line x1="775" y1="302" x2="942" y2="302"/>
+    <line x1="795" y1="312" x2="925" y2="312"/>
+    <line x1="815" y1="322" x2="900" y2="322"/>
+  </g>
+  <rect x="760" y="292" width="198" height="44" fill="#DCE3E2" fill-opacity="0.45"/>
+
+  <!-- Coastal Limestone Cliff Terrain Cut -->
+  <path d="M 42 204 L 185 216 L 260 232 L 545 232 L 580 250 L 720 250 L 758 298 L 780 336 L 42 336 Z" fill="url(#rockHatch)" stroke="#1F1D1A" stroke-width="1.4"/>
+  <path d="M 42 204 L 185 216 L 260 232 L 545 232 L 580 250 L 720 250 L 758 298" fill="none" stroke="#1F1D1A" stroke-width="2"/>
+
+  <!-- Pine Trees Silhouette in Section (Left Slope) -->
+  <g stroke="#3B4237" stroke-width="1" fill="#8C9984" fill-opacity="0.22">
+    <line x1="112" y1="208" x2="112" y2="128" stroke-width="1.6"/>
+    <ellipse cx="112" cy="122" rx="44" ry="20"/>
+    <line x1="168" y1="214" x2="168" y2="148" stroke-width="1.4"/>
+    <ellipse cx="168" cy="144" rx="34" ry="16"/>
+  </g>
+
+  <!-- Pavilion Concrete & Stone Plinth -->
+  <rect x="278" y="218" width="275" height="14" fill="#1F1D1A"/>
+  <!-- Cantilevered Timber Viewing Deck -->
+  <rect x="545" y="220" width="160" height="8" fill="#A66E4E" fill-opacity="0.35" stroke="#1F1D1A" stroke-width="1.2"/>
+  <polygon points="565,228 585,228 575,250 565,250" fill="#1F1D1A"/>
+
+  <!-- Stone Core Wall + Bench -->
+  <rect x="305" y="138" width="24" height="80" fill="#1F1D1A"/>
+  <rect x="329" y="198" width="38" height="20" fill="#D9D1C3" stroke="#1F1D1A" stroke-width="1"/>
+
+  <!-- Lightweight Steel/Timber Roof Columns -->
+  <line x1="418" y1="138" x2="418" y2="218" stroke="#1F1D1A" stroke-width="2.2"/>
+  <line x1="548" y1="138" x2="548" y2="218" stroke="#1F1D1A" stroke-width="2.2"/>
+  <line x1="650" y1="138" x2="650" y2="220" stroke="#1F1D1A" stroke-width="1.6" stroke-dasharray="4 2"/>
+
+  <!-- Floating Thin Roof Slab with Timber Soffit -->
+  <rect x="260" y="128" width="465" height="10" fill="#1F1D1A"/>
+  <rect x="265" y="138" width="455" height="5" fill="#A66E4E" fill-opacity="0.6"/>
+
+  <!-- Architectural Scale Figures -->
+  <g fill="#1F1D1A">
+    <!-- Person 1 seated/standing near core -->
+    <circle cx="485" cy="176" r="3.5"/>
+    <path d="M 481 181 L 489 181 L 488 218 L 482 218 Z"/>
+    <!-- Person 2 looking out at sea -->
+    <circle cx="672" cy="178" r="3.5"/>
+    <path d="M 668 183 L 676 183 L 675 220 L 669 220 Z"/>
+  </g>
+
+  <!-- Solar & Horizon Sightline Vectors -->
+  <g stroke="#A66E4E" stroke-width="1" stroke-dasharray="5 3">
+    <line x1="676" y1="178" x2="940" y2="290"/>
+    <line x1="785" y1="68" x2="685" y2="218"/>
+    <line x1="825" y1="68" x2="725" y2="218"/>
+  </g>
+
+  <!-- ===================================================== -->
+  <!-- BOTTOM HALF: SITE & PAVILION PLAN (VAZIYET & PLAN)    -->
+  <!-- ===================================================== -->
+  <!-- Topographic Coastal Contours -->
+  <g fill="none" stroke="#CCC3B3" stroke-width="1">
+    <path d="M 68 395 C 160 440, 210 560, 175 680"/>
+    <path d="M 125 390 C 215 445, 250 565, 215 685"/>
+    <path d="M 710 385 C 745 470, 755 595, 718 690"/>
+    <path d="M 775 385 C 815 480, 810 600, 775 690"/>
+  </g>
+
+  <!-- Coastal Sea Zone (Right) -->
+  <path d="M 815 380 C 845 485, 838 605, 805 695 L 958 695 L 958 380 Z" fill="#DCE3E2" fill-opacity="0.48"/>
+  <path d="M 815 380 C 845 485, 838 605, 805 695" fill="none" stroke="#6E8285" stroke-width="1.4"/>
+
+  <!-- Stone Approach Path from Pine Grove -->
+  <path d="M 85 520 L 265 520 L 265 552 L 85 552 Z" fill="#E6DFCF" stroke="#8C8478" stroke-width="0.9"/>
+  <g stroke="#8C8478" stroke-width="0.9">
+    <line x1="125" y1="520" x2="125" y2="552"/>
+    <line x1="145" y1="520" x2="145" y2="552"/>
+    <line x1="165" y1="520" x2="165" y2="552"/>
+    <line x1="215" y1="520" x2="215" y2="552"/>
+    <line x1="235" y1="520" x2="235" y2="552"/>
+  </g>
+
+  <!-- Pavilion Platform & Timber Deck -->
+  <rect x="278" y="458" width="275" height="156" fill="#ECE5D6" stroke="#1F1D1A" stroke-width="1.2"/>
+  <rect x="553" y="472" width="152" height="128" fill="url(#timberGrain)" stroke="#1F1D1A" stroke-width="1.2"/>
+
+  <!-- Recessed Shallow Reflecting Pool -->
+  <rect x="330" y="556" width="190" height="44" fill="#DCE3E2" stroke="#A66E4E" stroke-width="1"/>
+
+  <!-- Load-Bearing Stone Core Wall & Seating -->
+  <rect x="305" y="474" width="22" height="124" fill="#1F1D1A"/>
+  <rect x="327" y="484" width="34" height="58" fill="#DFD6C7" stroke="#1F1D1A" stroke-width="0.9"/>
+
+  <!-- Structural Grid & Columns -->
+  <g stroke="#B8AF9F" stroke-width="0.7" stroke-dasharray="8 4">
+    <line x1="418" y1="425" x2="418" y2="645"/>
+    <line x1="548" y1="425" x2="548" y2="645"/>
+    <line x1="650" y1="425" x2="650" y2="645"/>
+    <line x1="250" y1="484" x2="735" y2="484"/>
+    <line x1="250" y1="588" x2="735" y2="588"/>
+  </g>
+  <!-- Column Squares -->
+  <g fill="#1F1D1A">
+    <rect x="415" y="481" width="6" height="6"/>
+    <rect x="415" y="585" width="6" height="6"/>
+    <rect x="545" y="481" width="6" height="6"/>
+    <rect x="545" y="585" width="6" height="6"/>
+    <rect x="647" y="481" width="6" height="6"/>
+    <rect x="647" y="585" width="6" height="6"/>
+  </g>
+
+  <!-- Overhead Floating Roof Projection (Dashed) -->
+  <rect x="260" y="446" width="465" height="180" fill="none" stroke="#A66E4E" stroke-width="1.2" stroke-dasharray="6 4"/>
+
+  <!-- Pine Trees (Plan View) -->
+  <g fill="#8C9984" fill-opacity="0.22" stroke="#3B4237" stroke-width="1">
+    <circle cx="145" cy="442" r="36"/>
+    <circle cx="145" cy="442" r="3" fill="#3B4237"/>
+    <circle cx="215" cy="415" r="28"/>
+    <circle cx="215" cy="415" r="2.5" fill="#3B4237"/>
+    <circle cx="190" cy="618" r="32"/>
+    <circle cx="190" cy="618" r="3" fill="#3B4237"/>
+  </g>
+
+  <!-- Section Cut Line A-A across Plan -->
+  <g stroke="#1F1D1A" stroke-width="1">
+    <line x1="235" y1="536" x2="745" y2="536" stroke-dasharray="14 4 3 4"/>
+    <polygon points="235,536 244,530 244,542" fill="#A66E4E"/>
+    <polygon points="745,536 736,530 736,542" fill="#A66E4E"/>
+  </g>
+
+  <!-- Scale Bar & Orientation -->
+  <g transform="translate(80, 682)" stroke="#1F1D1A" stroke-width="1" fill="none">
+    <rect x="0" y="0" width="30" height="5" fill="#1F1D1A"/>
+    <rect x="30" y="0" width="30" height="5" fill="#F5F2EB"/>
+    <rect x="60" y="0" width="60" height="5" fill="#1F1D1A"/>
+    <rect x="120" y="0" width="60" height="5" fill="#F5F2EB"/>
+    <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" fill="#5A554E" stroke="none">
+      <text x="0" y="-6">0</text>
+      <text x="60" y="-6" text-anchor="middle">2m</text>
+      <text x="180" y="-6" text-anchor="end">6m · 1:100</text>
+    </g>
+  </g>
+
+  <g transform="translate(905, 672)" stroke="#1F1D1A" stroke-width="1" fill="none">
+    <circle cx="0" cy="0" r="16" stroke="#8C8478" stroke-width="0.85"/>
+    <polygon points="0,-13 4.5,3 0,-1 -4.5,3" fill="#A66E4E" stroke="#1F1D1A" stroke-width="0.8"/>
+    <line x1="0" y1="3" x2="0" y2="13"/>
+    <text x="0" y="-20" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9" fill="#1F1D1A" stroke="none" text-anchor="middle">K</text>
+  </g>
+</svg>

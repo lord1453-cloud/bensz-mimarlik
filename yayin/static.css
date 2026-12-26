@@ -1,0 +1,26 @@
+:root{--sf:var(--font-serif,'Caveat',cursive);--ss:var(--font-sans,'Inter',system-ui,sans-serif);--ink:#2A2622;--ink-muted:#6B655C;--line:#E7E1D8;--paper:#FBFAF7;--accent:#8C6A4A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ss);line-height:1.75;font-size:16px}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent)}
+.skip-link{position:fixed;top:10px;left:10px;z-index:50;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:none}
+.static-main{max-width:840px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,32px) 90px}
+.static-crumb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 18px}
+.static-title{font-family:var(--sf);font-size:clamp(38px,7vw,64px);line-height:1.06;margin:0 0 10px;font-weight:400}
+.static-meta{color:var(--ink-muted);font-size:14px;margin:0 0 26px}
+.static-hero{margin:0 0 28px}
+.static-hero img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.static-lead{font-size:17px;margin:0 0 26px}
+.static-specs{width:100%;border-collapse:collapse;margin:0 0 30px;font-size:14px}
+.static-specs th,.static-specs td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.static-specs th{width:38%;color:var(--ink-muted);font-weight:500}
+.static-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:0 0 34px}
+.static-shots figure{margin:0}
+.static-shots figcaption{font-size:12px;color:var(--ink-muted);padding-top:8px}
+.static-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.static-cta a{display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:14px}
+.static-cta .primary{background:var(--ink);color:var(--paper)}
+.static-cta .ghost{border:1px solid var(--line);color:var(--ink)}
+.site-foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-muted)}
+.notfound h1{font-family:var(--sf);font-size:clamp(48px,10vw,88px);margin:0 0 8px}

@@ -1,0 +1,74 @@
+# Netlify yapilandirmasi — REPO KOKUNDE durur; public dizin olarak yayin/ kullanilir.
+# Yayin oncesi: npm run assets && npm run build (Netlify build komutu da bu olmali)
+# publish = "yayin" oldugu icin kok klasordeki studio dosyalari YAYINLANMAZ.
+# Bu dosyayi silmeyin: yanlis publish ayari owner-auth.js / studio.js / studio.css
+# dosyalarini herkese aciga cikarir (studio sifresiz degil, sadece sakli).
+
+[build]
+  publish = "yayin"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+  # İçerik Güvenliği (CSP): betik/stil yalnızca bu sayfadan; form hedefleri tanimli.
+  Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://api.web3forms.com; manifest-src 'self'"
+  X-Content-Type-Options = "nosniff"
+  Referrer-Policy = "strict-origin-when-cross-origin"
+  X-Frame-Options = "SAMEORIGIN"
+  Permissions-Policy = "geolocation=(), camera=(), microphone=(), payment=(), interest-cohort=()"
+
+[[headers]]
+  for = "/assets/optimized/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/app.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/site-data.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/image-manifest.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/proje/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Eski/alternatif girisleri ana sayfaya yonlendir
+[[redirects]]
+  from = "/projeler"
+  to = "/index.html#projeler"
+  status = 301
+
+[[redirects]]
+  from = "/iletisim"
+  to = "/index.html#on-gorusme"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
