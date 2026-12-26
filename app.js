@@ -2932,6 +2932,113 @@
     return true;
   }
 
+  /* --- GitHub'a tek tıkla yayın (yalnızca site sahibinin tarayıcısında) ----
+     Erişim anahtarı (fine-grained PAT, yalnızca bu depoya Contents: Read & Write)
+     bu tarayıcının localStorage'ında tutulur; site verisine ve yayın paketine
+     asla yazılmaz. Yayınlama, depodaki yayin/site-data.js dosyasını günceller;
+     GitHub Actions yayin/ klasörünü GitHub Pages'e dağıtır. */
+  const GH_PUBLISH_KEY = 'bensz_github_publish_v1';
+  let ghPublishTokenMemory = '';
+
+  function getGitHubPublishConfig() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(GH_PUBLISH_KEY) || '{}') || {}; } catch (_) { saved = {}; }
+    return {
+      owner: String(saved.owner || 'lord1453-cloud'),
+      repo: String(saved.repo || 'bensz-mimarlik'),
+      branch: String(saved.branch || 'main'),
+      hasToken: Boolean(saved.token || ghPublishTokenMemory),
+      token: String(saved.token || ghPublishTokenMemory || '')
+    };
+  }
+
+  function saveGitHubPublishConfig(cfg = {}) {
+    const prev = getGitHubPublishConfig();
+    const next = {
+      owner: String(cfg.owner ?? prev.owner).trim() || 'lord1453-cloud',
+      repo: String(cfg.repo ?? prev.repo).trim() || 'bensz-mimarlik',
+      branch: String(cfg.branch ?? prev.branch).trim() || 'main',
+      token: String(cfg.token ?? prev.token).trim()
+    };
+    ghPublishTokenMemory = next.token;
+    try {
+      if (next.token) localStorage.setItem(GH_PUBLISH_KEY, JSON.stringify(next));
+      else {
+        const keep = { owner: next.owner, repo: next.repo, branch: next.branch };
+        localStorage.setItem(GH_PUBLISH_KEY, JSON.stringify(keep));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+
+  function clearGitHubPublishToken() {
+    ghPublishTokenMemory = '';
+    const cfg = getGitHubPublishConfig();
+    try { localStorage.setItem(GH_PUBLISH_KEY, JSON.stringify({ owner: cfg.owner, repo: cfg.repo, branch: cfg.branch })); } catch (_) {}
+  }
+
+  function toBase64Utf8(text) {
+    const bytes = new TextEncoder().encode(String(text));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+
+  async function publishToGitHub(opts = {}) {
+    if (IS_PUBLIC_SITE) throw new Error('Yayınlanmış sitede yayınlama kapalıdır.');
+    const cfg = Object.assign(getGitHubPublishConfig(), opts || {});
+    const owner = String(cfg.owner || '').trim();
+    const repo = String(cfg.repo || '').trim();
+    const branch = String(cfg.branch || 'main').trim() || 'main';
+    const token = String(cfg.token || '').trim();
+    if (!/^[A-Za-z0-9_.-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repo)) throw new Error('GitHub kullanıcı adı veya depo adı geçersiz.');
+    if (!token) throw new Error('GitHub erişim anahtarı (token) gerekli.');
+    const apiBase = `https://api.github.com/repos/${owner}/${repo}/contents/yayin/site-data.js`;
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    const errText = async (res) => {
+      const raw = await res.text();
+      try { const j = JSON.parse(raw); return String(j.message || raw); } catch (_) { return raw; }
+    };
+    let sha = null;
+    const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+    if (getRes.ok) {
+      const j = await getRes.json();
+      sha = j && j.sha ? j.sha : null;
+    } else if (getRes.status !== 404) {
+      throw new Error(`GitHub okuma hatası (${getRes.status}): ${await errText(getRes)}`);
+    }
+    const content = buildSiteDataJsContent();
+    const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const body = {
+      message: String(cfg.message || 'Bensz stüdyo: site içeriği güncellendi') + ` (${stamp} UTC)`,
+      content: toBase64Utf8(content),
+      branch
+    };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(apiBase, {
+      method: 'PUT',
+      headers: Object.assign({}, headers, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body)
+    });
+    if (!putRes.ok) throw new Error(`GitHub yazma hatası (${putRes.status}): ${await errText(putRes)}`);
+    const data = await putRes.json();
+    saveGitHubPublishConfig({ owner, repo, branch, token });
+    hasUnpublishedDraft = false;
+    document.dispatchEvent(new CustomEvent('bensz:state-changed'));
+    showToast('GitHub Pages\'e yayınlandı — 1-2 dakika içinde canlıya alınır.');
+    return {
+      commit: (data && data.commit && data.commit.sha) || '',
+      commitUrl: (data && data.commit && data.commit.html_url) || '',
+      fileUrl: (data && data.content && data.content.html_url) || ''
+    };
+  }
+
   async function importFullJson(file) {
     if (IS_PUBLIC_SITE) throw new Error('Yayınlanmış sitede içe aktarma kapalıdır.');
     const text = await file.text();
@@ -3214,6 +3321,11 @@
     exportFullJson,
     importFullJson,
     saveOrDownloadSiteDataJs,
+    buildSiteDataJsContent,
+    getGitHubPublishConfig,
+    saveGitHubPublishConfig,
+    clearGitHubPublishToken,
+    publishToGitHub,
     resetToDefaults,
     resolveSrc,
     slugifyTr,

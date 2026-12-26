@@ -555,6 +555,7 @@
             makeFieldRow([
               makeSelectField('Oran (Aspect)', tile.aspect || 'auto', [
                 { value: 'auto', label: 'Varsayılan Kolaj Oranı' },
+                { value: '16 / 9', label: '16:9 Sinemaskop (Çok Alçak Yatay)' },
                 { value: '1 / 1', label: '1:1 Kare' },
                 { value: '4 / 3', label: '4:3 Yatay' },
                 { value: '3 / 4', label: '3:4 Dikey' },
@@ -628,6 +629,7 @@
                 { value: 'plan', label: 'Plan' }
               ], (v) => commitSite((st) => { st.assets[idx].type = v; })),
               makeSelectField('Kare Oranı', asset.ratioClass || 'is-landscape', [
+                { value: 'is-cinema', label: 'Sinemaskop 16:9 (Çok Alçak Yatay)' },
                 { value: 'is-wide', label: 'Geniş (16:10)' },
                 { value: 'is-landscape', label: 'Yatay (4:3)' },
                 { value: 'is-portrait', label: 'Dikey (3:4)' },
@@ -958,6 +960,7 @@
             makeFieldRow([
               makeInputField('Alt Bilgi / Kaynak', m.source, (v) => commitSite((s) => { s.projects[pIdx].moodboard[mIdx].source = v; }, `mb-s-${mIdx}`)),
               makeSelectField('En-Boy Oranı', m.ar || '4 / 5', [
+                { value: '16 / 9', label: '16:9 Sinemaskop (Çok Alçak Yatay)' },
                 { value: '4 / 5', label: '4:5 Dikey' },
                 { value: '4 / 3', label: '4:3 Yatay' },
                 { value: '3 / 4', label: '3:4 İnce Dikey' },
@@ -1146,6 +1149,7 @@
             makeFieldRow([
               makeInputField('Üst Etiket', dr.label, (val) => commitSite((s) => { s.atolye.drawings[idx].label = val; }, `at-l-${idx}`)),
               makeSelectField('Kare Boyutu (Ritim)', dr.heightClass || 'h-med', [
+                { value: 'h-cine', label: 'Çok Alçak Yatay — 16:9 Sinemaskop (h-cine)' },
                 { value: 'h-short', label: 'Alçak Yatay (h-short)' },
                 { value: 'h-med', label: 'Orta (h-med)' },
                 { value: 'h-tall', label: 'Yüksek (h-tall)' },
@@ -1503,6 +1507,72 @@
       }
       root.append(cardPub);
 
+      /* GitHub Pages'e tek tıkla yayın — yalnızca site sahibi (token bu tarayıcıda saklanır) */
+      const ghCfg = app.getGitHubPublishConfig ? app.getGitHubPublishConfig() : { owner: 'lord1453-cloud', repo: 'bensz-mimarlik', branch: 'main', token: '', hasToken: false };
+      let ghOwner = ghCfg.owner;
+      let ghRepo = ghCfg.repo;
+      let ghBranch = ghCfg.branch;
+      let ghToken = '';
+      let ghHasToken = Boolean(ghCfg.hasToken);
+      const cardGh = makeCard('GitHub Pages\'e Tek Tıkla Yayınla');
+      const ghTokenField = makeInputField('GitHub Erişim Anahtarı — Fine-grained PAT (yalnızca bu tarayıcıda saklanır)', '', (v) => { ghToken = v; });
+      const ghTokenInput = ghTokenField.querySelector('input');
+      if (ghTokenInput) {
+        ghTokenInput.type = 'password';
+        ghTokenInput.autocomplete = 'off';
+        ghTokenInput.spellcheck = false;
+        ghTokenInput.placeholder = ghHasToken ? 'Kayıtlı anahtar var — değiştirmek için yenisini yapıştırın' : 'github_pat_... (Contents: Read and write)';
+      }
+      const ghStatus = el('p', 'st-hint');
+      ghStatus.textContent = 'Yayınla düğmesi yayin/site-data.js dosyasını GitHub deposuna işler; GitHub Actions yayin/ klasörünü GitHub Pages\'e dağıtır. Anahtar yalnızca sizin tarayıcınızda kalır; siteye, yayın paketine ve depoya asla yazılmaz.';
+      const ghPublishBtn = makeBtn('GitHub\'a Yayınla (site-data.js)', 'st-btn is-primary', async () => {
+        const current = app.getGitHubPublishConfig ? app.getGitHubPublishConfig() : { token: '' };
+        const tokenToUse = ghToken.trim() || current.token || '';
+        if (!tokenToUse) { ghStatus.textContent = 'Önce GitHub erişim anahtarını yapıştırıp "Anahtarı Kaydet" düğmesine basın.'; return; }
+        ghPublishBtn.disabled = true;
+        ghStatus.textContent = 'GitHub\'a gönderiliyor…';
+        try {
+          app.saveGitHubPublishConfig({ owner: ghOwner, repo: ghRepo, branch: ghBranch, token: tokenToUse });
+          ghHasToken = true;
+          const res = await app.publishToGitHub({ owner: ghOwner, repo: ghRepo, branch: ghBranch, token: tokenToUse });
+          ghToken = '';
+          if (ghTokenInput) ghTokenInput.value = '';
+          ghStatus.textContent = 'Yayınlandı ✓ Commit: ' + String(res.commit || '').slice(0, 7) + ' — GitHub Pages 1-2 dakika içinde güncellenir.';
+        } catch (err) {
+          ghStatus.textContent = 'Yayınlanamadı: ' + (err?.message || err);
+        }
+        ghPublishBtn.disabled = false;
+      });
+      const ghSaveBtn = makeBtn('Anahtarı Kaydet', 'st-btn', () => {
+        const t = ghToken.trim();
+        if (!t) { ghStatus.textContent = 'Yapıştırılan anahtar boş.'; return; }
+        app.saveGitHubPublishConfig({ owner: ghOwner, repo: ghRepo, branch: ghBranch, token: t });
+        ghHasToken = true;
+        ghToken = '';
+        if (ghTokenInput) { ghTokenInput.value = ''; ghTokenInput.placeholder = 'Kayıtlı anahtar var — değiştirmek için yenisini yapıştırın'; }
+        ghStatus.textContent = 'Anahtar bu tarayıcıya kaydedildi (site verisine ve depoya yazılmaz).';
+      });
+      const ghClearBtn = makeBtn('Anahtarı Sil', 'st-btn is-danger', () => {
+        if (app.clearGitHubPublishToken) app.clearGitHubPublishToken();
+        ghHasToken = false;
+        ghToken = '';
+        if (ghTokenInput) { ghTokenInput.value = ''; ghTokenInput.placeholder = 'github_pat_... (Contents: Read and write)'; }
+        ghStatus.textContent = 'Kayıtlı GitHub anahtarı bu tarayıcıdan silindi.';
+      });
+      cardGh.append(
+        makeFieldRow([
+          makeInputField('GitHub Kullanıcı Adı', ghOwner, (v) => { ghOwner = v; }),
+          makeInputField('Depo Adı', ghRepo, (v) => { ghRepo = v; })
+        ]),
+        makeFieldRow([
+          makeInputField('Dal (Branch)', ghBranch, (v) => { ghBranch = v; }),
+          ghTokenField
+        ]),
+        makeBtnRow([ghSaveBtn, ghClearBtn, ghPublishBtn]),
+        ghStatus
+      );
+      root.append(cardGh);
+
       const cardBkp = makeCard('Tam Yedekleme (JSON Dışa / İçe Aktar)');
       const fileInp = document.createElement('input');
       fileInp.type = 'file';
@@ -1587,8 +1657,12 @@
             </div>
           `;
           const delBtn = makeBtn('Sil', 'st-btn is-danger st-btn-sm', () => {
-            if (inUse && !window.confirm('Bu görsel şu an sitede kullanılıyor. Yine de silinsin mi?')) return;
-            commitSite((s) => { delete s.media[rec.id]; });
+            if (inUse && !window.confirm('Bu görsel şu an sitede kullanılıyor. Silinirse kullanıldığı tüm alanlardan (kareler, galeri, proje kapağı, moodboard, planlar...) kaldırılır ve site hafızasından temizlenir. Devam edilsin mi?')) return;
+            commitSite((s) => {
+              delete s.media[rec.id];
+              stripMediaTokenDeep(s, 'media://' + rec.id);
+            });
+            app.showToast('Görsel medya havuzundan ve siteden silindi.');
             renderStudioBody({ preserveScroll: true });
           });
           delBtn.style.margin = '0 0.45rem 0.45rem';
@@ -1600,6 +1674,28 @@
         cardLib.append(makeHint('Henüz bilgisayardan yeni görsel yüklemediniz. Yukarıya sürükleyip bırakabilir veya yerleşik 13 mimari dosyayı kullanabilirsiniz.'));
       }
       root.append(cardLib);
+
+      /* Harici URL ile eklenmiş görseller: siteden kaldırma listesi */
+      const extUrls = collectExternalImageUrls(st, [], []);
+      if (extUrls.length) {
+        const cardExt = makeCard(`Harici Görsel URL'leri (${extUrls.length})`);
+        cardExt.append(makeHint('Kare, galeri veya proje görsellerine dış bağlantı (https://...) olarak eklenmiş görseller. "Kaldır" düğmesi bağlantıyı siteden ve hafızasından siler; ilgili alan boş kalır.'));
+        extUrls.forEach((item) => {
+          const row = el('div', 'st-field-row');
+          const label = el('span', 'st-hint');
+          label.textContent = item.url;
+          label.title = item.url;
+          label.style.wordBreak = 'break-all';
+          const rmBtn = makeBtn('Kaldır', 'st-btn is-danger st-btn-sm', () => {
+            commitSite((s) => { clearDeepByKeys(s, item.keys); });
+            app.showToast('Harici URL siteden kaldırıldı.');
+            renderStudioBody({ preserveScroll: true });
+          });
+          row.append(label, rmBtn);
+          cardExt.append(row);
+        });
+        root.append(cardExt);
+      }
     } else {
       // ACCESS & SECURITY
       const gate = window.BenszOwnerGate;
@@ -1785,6 +1881,50 @@
       arr.splice(idx, 1);
     });
     renderStudioBody({ preserveScroll: true });
+  }
+
+  /* Medya havuzundan silinen görselin 'media://id' bağlantılarını tüm durumdan temizler */
+  function stripMediaTokenDeep(obj, token) {
+    if (Array.isArray(obj)) {
+      for (let i = 0; i < obj.length; i++) {
+        if (obj[i] === token) obj[i] = '';
+        else if (obj[i] && typeof obj[i] === 'object') stripMediaTokenDeep(obj[i], token);
+      }
+      return;
+    }
+    if (obj && typeof obj === 'object') {
+      Object.keys(obj).forEach((k) => {
+        if (obj[k] === token) obj[k] = '';
+        else if (obj[k] && typeof obj[k] === 'object') stripMediaTokenDeep(obj[k], token);
+      });
+    }
+  }
+
+  const EXTERNAL_IMG_KEYS = ['src', 'img', 'coverImg', 'portraitSrc', 'textureSrc', 'faviconCustom'];
+  function collectExternalImageUrls(obj, keys, out) {
+    if (Array.isArray(obj)) {
+      obj.forEach((v, i) => collectExternalImageUrls(v, keys.concat(i), out));
+      return out;
+    }
+    if (obj && typeof obj === 'object') {
+      Object.keys(obj).forEach((k) => {
+        const v = obj[k];
+        if (EXTERNAL_IMG_KEYS.includes(k) && typeof v === 'string' && /^https?:\/\//i.test(v)) {
+          out.push({ keys: keys.concat(k), url: v });
+        } else if (v && typeof v === 'object') {
+          collectExternalImageUrls(v, keys.concat(k), out);
+        }
+      });
+    }
+    return out;
+  }
+  function clearDeepByKeys(rootObj, keys) {
+    let cur = rootObj;
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (cur == null) return;
+      cur = cur[keys[i]];
+    }
+    if (cur && typeof cur === 'object') cur[keys[keys.length - 1]] = '';
   }
 
   function ensureUniqueSlug(raw, currentId = '') {

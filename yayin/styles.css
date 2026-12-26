@@ -878,6 +878,12 @@ body.is-editing [data-image-slot]:hover::after {
   aspect-ratio: 16 / 10;
 }
 
+/* Sinemaskop 16:9 — çok alçak yatay çerçeve (fotoğraf eklemek için) */
+.gallery-card.is-cinema .gallery-card-frame {
+  aspect-ratio: 16 / 9;
+  height: clamp(170px, 28vh, 320px);
+}
+
 .gallery-card.is-portrait .gallery-card-frame {
   aspect-ratio: 3 / 4;
   height: clamp(290px, 49vh, 520px);
@@ -1839,6 +1845,8 @@ body.is-editing [data-image-slot]:hover::after {
 .atolye-card.h-short .atolye-card-frame { width: clamp(230px, 22vw, 300px); height: clamp(230px, 32vh, 320px); }
 .atolye-card.h-xtall .atolye-card-frame { width: clamp(210px, 20vw, 275px); height: clamp(350px, 50vh, 490px); }
 .atolye-card.h-med .atolye-card-frame { width: clamp(250px, 25vw, 345px); height: clamp(265px, 36vh, 365px); }
+/* Çok alçak yatay — 16:9 sinemaskop çerçeve (fotoğraf / geniş eskiz şeritleri için) */
+.atolye-card.h-cine .atolye-card-frame { width: clamp(380px, 40vw, 620px); height: auto; aspect-ratio: 16 / 9; }
 
 /* ==========================================================================
    VIEW 6: HAKKINDA
@@ -2521,6 +2529,7 @@ body.is-editing [data-image-slot]:hover::after {
   .atolye-card.h-short .atolye-card-frame { width: 58vw; height: 30svh; }
   .atolye-card.h-xtall .atolye-card-frame { width: 56vw; height: 46svh; }
   .atolye-card.h-med .atolye-card-frame { width: 66vw; height: 35svh; }
+  .atolye-card.h-cine .atolye-card-frame { width: 78vw; height: auto; aspect-ratio: 16 / 9; }
 
   .lightbox-nav {
     display: none;

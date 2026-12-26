@@ -63,7 +63,7 @@ Node sürümü `NETLIFY_NEXT_PLUGIN_SKIP` gibi ayarlara bağlı değildir;
 **Dokunmadığı tek dosya `yayin/site-data.js`'tir** — senin içeriğin korunur.
 
 Kontrol için: `npm run build -- --check` (yazmadan "bayat mı?" der),
-`npm run verify` (46 kontrol), `npm run verify -- --payload` (ilk yükleme ağırlığı).
+`npm run verify` (tüm otomatik kontroller), `npm run verify -- --payload` (ilk yükleme ağırlığı).
 
 ## 4. Yayınlanan sitede neler yok (gizli kalanlar)
 Stüdyo paneli (renk/yerleşim/yazı tipi düzenleme), **Yönetim** sekmesi,
@@ -136,3 +136,36 @@ eksik optimizasyon çıktısında uyarı verir. Sonra `npm run build`.
 - **Yayın:** Netlify → klasör seçerken **`yayin`** (Yöntem A) veya repo kurulumu (Yöntem B)
 - Yayın klasöründeki `netlify.toml`/`_headers`/`_redirects` build tarafından
   üretilir; elle düzenlemeyi (bir sonraki build üzerine yazar).
+
+## 9. GitHub Pages ile otomatik yayın (depo: `lord1453-cloud/bensz-mimarlik`)
+
+GitHub Pages'te **yalnızca `yayin/` klasörü** yayınlanır. Kök klasördeki özel
+yönetim stüdyosu (`index.html`, `studio.js`, `owner-auth.js`) GitHub Pages'e
+hiçbir zaman çıkmaz. Bunu `.github/workflows/pages.yml` sağlar: `main` dalına
+her gönderimde depo alınır, `npm ci` + `npm run build` çalıştırılır ve
+`yayin/` klasörü GitHub Pages'e dağıtılır.
+
+Tek seferlik ayar: GitHub'da depo → **Settings → Pages → Build and deployment →
+Source: GitHub Actions** seçili olmalıdır. (Kaynak "Deploy from a branch"
+kaldığı sürece kök klasör yayınlanır; bu istenmez.)
+
+### Stüdyodan tek tıkla yayınlama
+1. GitHub'da **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token** ile yeni bir anahtar üret.
+   - Repository access: **Only select repositories → `bensz-mimarlik`**
+   - Permissions → Repository permissions → **Contents: Read and write**
+2. Kökteki `index.html`'i (özel stüdyo) aç → **Medya & Yayın → Yayınla &
+   Yedekle → "GitHub Pages'e Tek Tıkla Yayınla"** kartındaki alana anahtarı
+   yapıştır → **Anahtarı Kaydet** → **GitHub'a Yayınla**.
+3. Stüdyo, `yayin/site-data.js` dosyasını GitHub API ile depoya işler; GitHub
+   Actions siteyi 1-2 dakika içinde yeniden derleyip yayınlar.
+
+Anahtar yalnızca **senin tarayıcında** (`localStorage`) tutulur; site verisine,
+`yayin/site-data.js` dosyasına ve depoya asla yazılmaz. "Anahtarı Sil"
+düğmesiyle tarayıcıdan kaldırabilirsin. Anahtarı olmayan hiç kimse depoya
+yazamaz; GitHub Pages yalnızca herkese açık siteyi gösterir.
+
+Not: Yüklediğin görseller `site-data.js` içine gömülüdür (veri URL'si), bu
+yüzden tek dosyalık yayınla birlikte otomatik gider. Yeni bir yerleşik görsel
+veya tema kod değişikliği yaptıysan önce bilgisayarında `npm run build` çalıştır
+(GitHub Actions zaten her yayında derlemeyi tekrar çalıştırır).
