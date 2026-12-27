@@ -177,6 +177,9 @@ function runStaticChecks() {
     ['Yayın JS localStorage draft yazmıyor', pubJs, /localStorage\.setItem\(DRAFT_KEY|localStorage\.setItem\(LEGACY_(?:TEXT|IMG)_KEY/],
     ['Yayın JS gizli depolama anahtarı taşımıyor', pubJs, /bensz-draft-v2|bensz-studio-mode|bensz-baked-state|bensz-private-state|bensz-legacy-v2-migrated/],
     ['Yayın JS strip marker taşımıyor', pubJs, /@public:/],
+    ['Yayın HTML düzenleme kancası taşımıyor', pubHtml, /data-editable="|data-image-slot="/],
+    ['Yayın JS düzenleme kancası taşımıyor', pubJs, /data-editable="|data-image-slot="/],
+    ['Yayın JS stüdyo çağrısı taşımıyor', pubJs, /BenszStudio|BenszOwnerGate|publishToGitHub|GH_PUBLISH_KEY/],
     ['404 sayfası marker taşımıyor', pub404, /@(?:private|seo|scripts)[:|-]/],
   ];
   for (const [name, source, re] of leaks) {

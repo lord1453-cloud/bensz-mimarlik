@@ -87,6 +87,14 @@ function stripJsRegions(js) {
   return out;
 }
 
+/* Herkese acik cikti: duzenleme kancalarini (data-editable / data-image-slot) tamamen siler.
+   Bu ozellikler yalnizca ozel studyoda (initInlineEditor) kullanilir; yayinda bosuna iz birakmaz. */
+function stripEditHooks(text) {
+  return String(text)
+    .replace(/[ \t]+data-editable="[^"]*"/g, '')
+    .replace(/[ \t]+data-image-slot="[^"]*"/g, '');
+}
+
 /**
  * HTML yorum marker bloklarini tarar.
  * Marker tarzi: '<!-- @ad:start attr="..." --> ... <!-- @ad-end -->'
@@ -929,11 +937,11 @@ function main() {
     ogImageAbs: ogAbs, ogImageRel: fs.existsSync(abs(...ogRel.split('/'))) ? ogRel : '',
     lcp, canonical, noIndex: false
   });
-  const indexHtml = buildIndexHtml({ headBlock, scriptsBlock: publicScriptsBlock(), lcp });
+  const indexHtml = stripEditHooks(buildIndexHtml({ headBlock, scriptsBlock: publicScriptsBlock(), lcp }));
   checkLeak('index.html', indexHtml);
 
   /* ---- 2) app.js ---- */
-  const publicApp = stripJsRegions(read('app.js'));
+  const publicApp = stripEditHooks(stripJsRegions(read('app.js')));
   if (/window\.BenszApp\s*=\s*{[^}]*commitChange/.test(publicApp)) {
     throw new Error('app.js: private API temizlenmedi');
   }

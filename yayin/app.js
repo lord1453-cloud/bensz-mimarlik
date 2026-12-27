@@ -805,7 +805,7 @@
         return `
           <figure class="collage-tile ${escapeHtml(tile.roleClass || '')} ${clickable ? '' : 'is-static'}"
             ${attrAction}
-            data-image-slot="${escapeHtml(tile.id)}"
+
             style="${arStyle} ${focalStyle}"
             ${clickable ? 'tabindex="0" role="button"' : ''}
             aria-label="${escapeHtml(tile.alt || '')}">
@@ -823,15 +823,15 @@
 
       const conceptHtml = h.conceptVisible !== false ? `
         <article class="editable-text-box hc-concept-box">
-          <h1 class="editorial-heading" data-editable="home.conceptTitle">${sanitizeRichHtml(h.conceptTitle)}</h1>
-          <p class="editorial-body" data-editable="home.conceptBody">${sanitizeRichHtml(h.conceptBody)}</p>
+          <h1 class="editorial-heading">${sanitizeRichHtml(h.conceptTitle)}</h1>
+          <p class="editorial-body">${sanitizeRichHtml(h.conceptBody)}</p>
         </article>
       ` : '';
 
       const aestheticHtml = h.aestheticVisible !== false ? `
         <article class="editable-text-box hc-aesthetic-box">
-          <h2 class="editorial-heading" data-editable="home.aestheticTitle">${sanitizeRichHtml(h.aestheticTitle)}</h2>
-          <p class="editorial-body" data-editable="home.aestheticBody">${sanitizeRichHtml(h.aestheticBody)}</p>
+          <h2 class="editorial-heading">${sanitizeRichHtml(h.aestheticTitle)}</h2>
+          <p class="editorial-body">${sanitizeRichHtml(h.aestheticBody)}</p>
         </article>
       ` : '';
 
@@ -952,7 +952,7 @@
 
     track.innerHTML = list.map((item, idx) => `
       <article class="gallery-card ${escapeHtml(item.ratioClass || 'is-landscape')}" data-gallery-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(item.title)} görselini aç">
-        <div class="gallery-card-frame" data-image-slot="asset.${escapeHtml(item.id)}">
+        <div class="gallery-card-frame">
           ${responsivePicture(item.src, { alt: item.title, loading: idx < 3 ? 'eager' : 'lazy', sizes: '(max-width: 820px) 84vw, 420px' })}
         </div>
         <div class="gallery-card-meta">
@@ -1053,7 +1053,7 @@
         return `
           <figure class="${cls.join(' ')}"
             data-slot-idx="${idx}"
-            data-image-slot="projects.${idx}"
+
             ${routeAttr}
             style="${styleStr}"
             tabindex="0"
@@ -1226,7 +1226,7 @@
     document.getElementById('pdSpecs').innerHTML = (project.specs || []).map((s, sIdx) => `
       <div class="pd-spec-item">
         <span class="micro-label">${escapeHtml(s.label)}</span>
-        <strong data-editable="project.${escapeHtml(project.id)}.spec.${sIdx}">${escapeHtml(s.value)}</strong>
+        <strong>${escapeHtml(s.value)}</strong>
       </div>
     `).join('');
 
@@ -1239,7 +1239,7 @@
       <article class="mb-card" data-mb-idx="${i}" tabindex="0" role="button" aria-label="${escapeHtml(item.name)}">
         <span class="mb-card-num">${escapeHtml(item.roman)}</span>
         <div class="mb-card-img-wrap ${item.isPlan ? 'is-plan' : ''}"
-          data-image-slot="project.${escapeHtml(project.id)}.mb.${i}"
+
           style="--mb-ar: ${escapeHtml(item.ar || '4 / 5')}; ${item.swatch ? `background-color:${escapeHtml(item.swatch)};` : ''}">
           ${item.img ? responsivePicture(item.img, { alt: item.name, sizes: '(max-width: 820px) 46vw, 24vw' }) : ''}
         </div>
@@ -1459,7 +1459,7 @@
       const tileAt = (idx, visIdx) => {
         const item = sm[idx] || { src: 'assets/hero-pavilion.jpg', alt: '', cls: 'v-sq', isPlan: false };
         return `
-          <figure class="visual-small-tile ${escapeHtml(item.cls || 'v-sq')} ${item.isPlan ? 'is-plan' : ''}" data-vis-idx="${visIdx}" data-image-slot="visual.${sIdx}.${idx}" tabindex="0" role="button" aria-label="${escapeHtml(item.alt || '')}">
+          <figure class="visual-small-tile ${escapeHtml(item.cls || 'v-sq')} ${item.isPlan ? 'is-plan' : ''}" data-vis-idx="${visIdx}" tabindex="0" role="button" aria-label="${escapeHtml(item.alt || '')}">
             ${responsivePicture(item.src, { alt: item.alt || '', sizes: '(max-width: 820px) 42vw, 20vw' })}
           </figure>
         `;
@@ -1467,7 +1467,7 @@
 
       return `
         <article class="visual-spread ${isMirrored ? 'is-mirrored' : ''}">
-          <figure class="visual-large-col ${spread.large?.isPlan ? 'is-plan' : ''}" data-vis-idx="${largeIdx}" data-image-slot="visual.${sIdx}.large" tabindex="0" role="button" aria-label="${escapeHtml(spread.large?.alt || '')}">
+          <figure class="visual-large-col ${spread.large?.isPlan ? 'is-plan' : ''}" data-vis-idx="${largeIdx}" tabindex="0" role="button" aria-label="${escapeHtml(spread.large?.alt || '')}">
             ${responsivePicture(spread.large?.src || '', { alt: spread.large?.alt || '', sizes: '(max-width: 820px) 92vw, 46vw' })}
           </figure>
 
@@ -1487,8 +1487,8 @@
                 ${tileAt(1, sm1)}
                 ${tileAt(2, sm2)}
                 <div class="visual-quote-note">
-                  <small data-editable="visual.date.${sIdx}">${sanitizeRichHtml(spread.date || '')}</small>
-                  <p data-editable="visual.quote.${sIdx}">${sanitizeRichHtml(spread.quote || '')}</p>
+                  <small>${sanitizeRichHtml(spread.date || '')}</small>
+                  <p>${sanitizeRichHtml(spread.quote || '')}</p>
                 </div>
               </div>
             </div>
@@ -1545,8 +1545,8 @@
     const drawings = at.drawings || [];
     track.innerHTML = drawings.map((item, idx) => `
       <article class="atolye-card ${escapeHtml(item.heightClass || 'h-med')} ${item.isPlan ? 'is-plan' : ''}" data-atolye-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(item.label)}">
-        <span class="atolye-card-label" data-editable="atolye.label.${idx}">• ${escapeHtml(item.label)}</span>
-        <div class="atolye-card-frame" data-image-slot="atolye.${idx}">
+        <span class="atolye-card-label">• ${escapeHtml(item.label)}</span>
+        <div class="atolye-card-frame">
           ${responsivePicture(item.src, { alt: item.label, sizes: '(max-width: 820px) 78vw, 30vw' })}
         </div>
       </article>
@@ -1591,7 +1591,7 @@
     if (hl) hl.innerHTML = sanitizeRichHtml(ab.headline || '');
     if (paras) {
       paras.innerHTML = (ab.paragraphs || []).map((p, idx) => `
-        <p class="editorial-body" style="margin-top:${idx === 0 ? '0' : '0.9rem'}" data-editable="about.paragraphs.${idx}">${sanitizeRichHtml(p)}</p>
+        <p class="editorial-body" style="margin-top:${idx === 0 ? '0' : '0.9rem'}">${sanitizeRichHtml(p)}</p>
       `).join('');
     }
     if (port) {
