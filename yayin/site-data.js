@@ -1,10 +1,10 @@
 /* ==========================================================================
    BENSZ MİMARLIK — Yayınlanmış Site Konfigürasyonu (site-data.js)
-   Oluşturulma: 2026-12-26T13:48:12.496Z
+   Oluşturulma: 2026-12-27T15:55:08.364Z
    ========================================================================== */
 window.BENSZ_PUBLISHED_DATA = {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-26T13:48:12.496Z",
+  "updatedAt": "2026-12-27T15:55:08.364Z",
   "site": {
     "brandName": "bensz mimarlık",
     "signatureWord": "BENSZ",
@@ -61,17 +61,17 @@ window.BENSZ_PUBLISHED_DATA = {
     ]
   },
   "design": {
-    "presetId": "offwhite",
-    "bg": "#FAF9F6",
-    "bgSoft": "#F3F1EB",
-    "bgStage": "#F4F2EC",
-    "planBg": "#F5F2EB",
-    "ink": "#181715",
-    "inkSecondary": "#57534D",
-    "inkMuted": "#6B655C",
-    "accent": "#8C6A4A",
-    "headingColor": "#2B2824",
-    "lineOpacity": 0.11,
+    "presetId": "swiss",
+    "bg": "#FAFAFA",
+    "bgSoft": "#EFEFEF",
+    "bgStage": "#F4F4F4",
+    "planBg": "#F8F8F8",
+    "ink": "#111111",
+    "inkSecondary": "#4E4E4E",
+    "inkMuted": "#7A7A7A",
+    "accent": "#E85D2A",
+    "headingColor": "#111111",
+    "lineOpacity": 0.12,
     "altTheme": {
       "bg": "#141311",
       "bgSoft": "#1D1B18",

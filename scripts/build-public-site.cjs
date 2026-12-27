@@ -331,7 +331,8 @@ function buildHead({ state, site, themePreset, baseUrl, ogImageAbs, ogImageRel, 
   // canonical (slash'sız) ile og:url (klasör kökü) ayrımı: sosyal paylaşım doğrulayıcıları
   // genelde tam kök adresini ister.
   const ogUrl = canonical === baseUrl ? baseUrl + '/' : canonical;
-  const themeColor = (themePreset && themePreset.colors && themePreset.colors.accent) || '#8C6A4A';
+  const designCfg = (state && state.design) || {};
+  const themeColor = designCfg.bg || (themePreset && themePreset.bg) || '#FAF9F6';
   const img = ogImageAbs;
 
   const lcpTag = lcp
@@ -911,8 +912,10 @@ function main() {
   const manifest = loadManifest();
 
   const site = state.site || {};
-  const theme = state.theme || 'ivory';
-  const themePreset = defaults.THEME_PRESETS[theme] || defaults.THEME_PRESETS.ivory;
+  // THEME_PRESETS bir dizidir; id ile bulunur (eski kod dizi uzerinde anahtar ariyordu)
+  const presetList = Array.isArray(defaults.THEME_PRESETS) ? defaults.THEME_PRESETS : [];
+  const designPresetId = (state.design && state.design.presetId) || 'offwhite';
+  const themePreset = presetList.find((p) => p && p.id === designPresetId) || presetList.find((p) => p && p.id === 'offwhite') || null;
 
   if (!Array.isArray(site.areas)) site.areas = [];
 
