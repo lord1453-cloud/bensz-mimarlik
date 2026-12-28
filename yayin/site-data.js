@@ -1,10 +1,10 @@
 /* ==========================================================================
    BENSZ MİMARLIK — Yayınlanmış Site Konfigürasyonu (site-data.js)
-   Oluşturulma: 2026-12-27T15:55:08.364Z
+   Oluşturulma: 2026-12-28T12:12:44.245Z
    ========================================================================== */
 window.BENSZ_PUBLISHED_DATA = {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-27T15:55:08.364Z",
+  "updatedAt": "2026-12-28T12:12:44.245Z",
   "site": {
     "brandName": "bensz mimarlık",
     "signatureWord": "BENSZ",
