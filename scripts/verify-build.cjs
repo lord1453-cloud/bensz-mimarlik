@@ -180,6 +180,8 @@ function runStaticChecks() {
     ['Yayın HTML düzenleme kancası taşımıyor', pubHtml, /data-editable="|data-image-slot="/],
     ['Yayın JS düzenleme kancası taşımıyor', pubJs, /data-editable="|data-image-slot="/],
     ['Yayın JS stüdyo çağrısı taşımıyor', pubJs, /BenszStudio|BenszOwnerGate|publishToGitHub|GH_PUBLISH_KEY/],
+    ['Yayın JS yerel yayın API\'si taşımıyor', pubJs, /publishViaLocalServer|getLocalStudioStatus|syncFromLocalServer|\/__studio\//],
+    ['Yayın HTML yerel yayın API\'si taşımıyor', pubHtml, /publishViaLocalServer|\/__studio\//],
     ['404 sayfası marker taşımıyor', pub404, /@(?:private|seo|scripts)[:|-]/],
   ];
   for (const [name, source, re] of leaks) {

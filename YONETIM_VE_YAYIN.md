@@ -12,8 +12,11 @@
 > Asıl koruma: `yayin/` dışındaki hiçbir dosyayı yayınlamamak.
 
 ## 1. Özel stüdyoyu açmak
-`index.html` dosyasını çift tıkla. Sağ alttaki **Stüdyo** panelinden düzenle;
-üstteki **Önizleme** anahtarı paneli kapatıp gerçek siteyi gösterir.
+En kolay yol: kök klasörde terminal açıp **`npm run studio`** çalıştır, tarayıcıda
+`http://localhost:8788` adresini aç (tek tıkla yayın bu sunucuyla çalışır; ayrıntı §9).
+Sunucu olmadan da `index.html` dosyasını çift tıklayarak açabilirsin. Sağ alttaki
+**Stüdyo** panelinden düzenle; üstteki **👁 Önizle** anahtarı paneli kapatıp gerçek
+siteyi gösterir; **⬆ Yayınla** ise doğrudan yayına kaydetme bölümünü açar.
 
 Ayrıca klavye kısayolu: `Ctrl/⌘ + Shift + E` yönetimi açar/kapatır.
 
@@ -137,27 +140,46 @@ eksik optimizasyon çıktısında uyarı verir. Sonra `npm run build`.
 - Yayın klasöründeki `netlify.toml`/`_headers`/`_redirects` build tarafından
   üretilir; elle düzenlemeyi (bir sonraki build üzerine yazar).
 
-## 9. GitHub Pages ile otomatik yayın (depo: `lord1453-cloud/bensz-mimarlik`)
+## 9. Tek tıkla yayın — özel stüdyo → GitHub Pages (depo: `lord1453-cloud/bensz-mimarlik`)
 
 GitHub Pages'te **yalnızca `yayin/` klasörü** yayınlanır. Kök klasördeki özel
-yönetim stüdyosu (`index.html`, `studio.js`, `owner-auth.js`) GitHub Pages'e
-hiçbir zaman çıkmaz. Bunu `.github/workflows/pages.yml` sağlar: `main` dalına
-her gönderimde depo alınır, `npm ci` + `npm run build` çalıştırılır ve
-`yayin/` klasörü GitHub Pages'e dağıtılır.
+yönetim stüdyosu (`index.html`, `studio.js`, `owner-auth.js`, `studio-server.cjs`)
+GitHub Pages'e hiçbir zaman çıkmaz. Bunu `.github/workflows/pages.yml` sağlar:
+`main` dalına her gönderimde depo alınır, `npm ci` + `npm run build` çalıştırılır
+ve `yayin/` klasörü GitHub Pages'e dağıtılır.
+
+### Günlük akış: tek yerden özelleştir, tek tıkla kaydet
+1. Kök klasörde terminal açıp **`npm run studio`** çalıştır → `http://localhost:8788`.
+2. Yönetici şifrenle stüdyoyu aç, istediğin gibi düzenle (tema, renk, metin,
+   görsel, proje, menü, form...). Değişiklikler tarayıcıda taslak olarak saklanır.
+3. Sağ üstteki **⬆ Yayınla** düğmesine bas → **Yayına Kaydet ve GitHub'a Gönder**.
+4. Stüdyo sırasıyla: yayın verisini doğrular → `yayin/` paketini derler →
+   sızıntı/SEO/boyut denetimini çalıştırır → yalnızca `yayin/` (+ `netlify.toml`)
+   değişikliklerini GitHub deposuna commit + push eder. GitHub Actions siteyi
+   1-2 dakika içinde yayınlar. Bir adım hata verirse yayın otomatik geri alınır.
+
+Her yayın depoya bir commit olarak kaydedilir (`Stüdyo yayını: site içeriği
+güncellendi ...`); yani özelleştirmelerin GitHub'da geçmişiyle saklanır.
+Başka bir bilgisayarda yayın yaptıysan **"GitHub'daki Son Yayını Bu Bilgisayara
+Çek"** düğmesiyle yerel kopyayı eşitleyebilirsin.
+
+`npm run studio` sunucusu yalnızca `127.0.0.1` adresine bağlanır, `Host`/`Origin`
+denetimi yapar ve yalnızca `application/json` kabul eder; dışarıdan erişilemez.
+Sunucu kapalıysa (ör. `index.html`'e çift tıklayarak açtıysan) paneldeki
+"Yayına Kaydet" kartı bunu söyler ve aşağıdaki anahtar yöntemini önerir.
 
 Tek seferlik ayar: GitHub'da depo → **Settings → Pages → Build and deployment →
-Source: GitHub Actions** seçili olmalıdır. (Kaynak "Deploy from a branch"
-kaldığı sürece kök klasör yayınlanır; bu istenmez.)
+Source: GitHub Actions** seçili olmalıdır.
 
-### Stüdyodan tek tıkla yayınlama
+### Alternatif: erişim anahtarıyla yayınlama (stüdyo sunucusu olmadan)
 1. GitHub'da **Settings → Developer settings → Personal access tokens →
    Fine-grained tokens → Generate new token** ile yeni bir anahtar üret.
    - Repository access: **Only select repositories → `bensz-mimarlik`**
    - Permissions → Repository permissions → **Contents: Read and write**
-2. Kökteki `index.html`'i (özel stüdyo) aç → **Medya & Yayın → Yayınla &
-   Yedekle → "GitHub Pages'e Tek Tıkla Yayınla"** kartındaki alana anahtarı
-   yapıştır → **Anahtarı Kaydet** → **GitHub'a Yayınla**.
-3. Stüdyo, `yayin/site-data.js` dosyasını GitHub API ile depoya işler; GitHub
+2. Kökteki `index.html`'i aç → **Medya & Yayın → Yayınla & Yedekle →
+   "GitHub Pages'e Yayınla — Erişim Anahtarı Yöntemi (Alternatif)"**
+   kartındaki alana anahtarı yapıştır → **Anahtarı Kaydet** → **GitHub'a Yayınla**.
+3. Stüdyo `yayin/site-data.js` dosyasını GitHub API ile depoya işler; GitHub
    Actions siteyi 1-2 dakika içinde yeniden derleyip yayınlar.
 
 Anahtar yalnızca **senin tarayıcında** (`localStorage`) tutulur; site verisine,

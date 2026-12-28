@@ -19,6 +19,8 @@
   let expandedItemKey = '';
   let isInternalInput = false;
   let uploadOpts = { maxDim: 1600, quality: 0.85 };
+  let localPublishNotice = '';
+  let isPublishingLocal = false;
 
   let drawerEl = null;
   let bodyEl = null;
@@ -35,6 +37,7 @@
   });
 
   document.addEventListener('bensz:state-changed', () => {
+    if (!isPublishingLocal) localPublishNotice = '';
     updateHeaderAndStatus();
     if (studioOpen && !isInternalInput) {
       renderStudioBody({ preserveScroll: true });
@@ -65,6 +68,7 @@
           <span class="st-status-pill" id="stStatusPill">Hazır</span>
         </div>
         <div class="st-header-actions">
+          <button type="button" class="st-icon-btn" id="stPublishJumpBtn" title="Yayına Kaydet bölümünü aç">⬆ Yayınla</button>
           <button type="button" class="st-icon-btn" id="stLockBtn" title="Stüdyoyu kilitle (şifre yeniden sorulur)">🔒 Kilitle</button>
           <button type="button" class="st-icon-btn" id="stUndoBtn" title="Geri Al (Ctrl+Z)">↶</button>
           <button type="button" class="st-icon-btn" id="stRedoBtn" title="Yinele">↷</button>
@@ -81,6 +85,12 @@
     statusEl = drawerEl.querySelector('#stStatusPill');
     tabsEl = drawerEl.querySelector('#stTabs');
 
+    drawerEl.querySelector('#stPublishJumpBtn').addEventListener('click', () => {
+      activeTab = 'medya';
+      subTab.medya = 'yayin';
+      renderTabs();
+      renderStudioBody();
+    });
     drawerEl.querySelector('#stUndoBtn').addEventListener('click', () => window.BenszApp.undo());
     drawerEl.querySelector('#stRedoBtn').addEventListener('click', () => window.BenszApp.redo());
     drawerEl.querySelector('#stCloseBtn').addEventListener('click', closeStudio);
@@ -167,7 +177,7 @@
     if (statusEl) {
       statusEl.classList.toggle('is-dirty', stats.hasUnpublishedDraft);
       statusEl.textContent = stats.hasUnpublishedDraft
-        ? 'Yayınlanmamış değişiklik var · Medya & Yayın → site-data.js kaydet'
+        ? 'Yayınlanmamış değişiklik var · ⬆ Yayınla → Yayına Kaydet'
         : 'Yayındaki sürümle güncel';
     }
   }
@@ -1477,7 +1487,81 @@
     ]));
 
     if (subTab.medya === 'yayin') {
-      const cardPub = makeCard('Herkese Açık Yayın Paketi (yayin/ klasörü)');
+      /* --- Tek tıkla yayın: özel stüdyo sunucusu (npm run studio) ---
+         Değişiklikler doğrulanır, yayin/ paketi derlenir ve GitHub deposuna
+         kaydedilir (commit + push). GitHub Actions herkese açık siteyi yayınlar.
+         Yönetim kodu, kapı ve düzenleme araçları yayın paketine hiçbir zaman girmez. */
+      const cardLocal = makeCard('Yayına Kaydet — Tek Tıkla');
+      const localStatus = el('p', 'st-hint');
+      localStatus.textContent = 'Yerel yayın sunucusu denetleniyor…';
+      let localReady = false;
+      const localPublishBtn = makeBtn('Yayına Kaydet ve GitHub\'a Gönder', 'st-btn is-primary', async () => {
+        if (!localReady) {
+          localStatus.textContent = 'Yerel yayın sunucusu yok. Kök klasörde "npm run studio" çalıştırıp http://localhost:8788 adresinden açın; alternatif için aşağıdaki GitHub anahtarı yöntemine bakın.';
+          return;
+        }
+        localPublishBtn.disabled = true;
+        localSyncBtn.disabled = true;
+        isPublishingLocal = true;
+        localPublishNotice = 'Kaydediliyor: yayın paketi derleniyor, doğrulanıyor ve GitHub\'a gönderiliyor…';
+        localStatus.textContent = localPublishNotice;
+        try {
+          const res = await app.publishViaLocalServer();
+          localPublishNotice = (res && res.unchanged)
+            ? 'Yayındaki sürüm zaten güncel — gönderilecek yeni değişiklik yok.'
+            : 'Yayına kaydedildi ✓ Commit: ' + String((res && res.commit) || '').slice(0, 7) + ' — GitHub Pages 1-2 dakika içinde güncellenir.';
+        } catch (err) {
+          localPublishNotice = 'Yayınlanamadı: ' + (err?.message || err);
+        } finally {
+          isPublishingLocal = false;
+        }
+        // Panel, state-changed olayıyla yeniden çizildiği için sonucu kalıcı not olarak göster
+        renderStudioBody({ preserveScroll: true });
+      });
+      const localSyncBtn = makeBtn('GitHub\'daki Son Yayını Bu Bilgisayara Çek', 'st-btn', async () => {
+        if (!localReady) return;
+        localPublishBtn.disabled = true;
+        localSyncBtn.disabled = true;
+        localStatus.textContent = 'GitHub\'dan çekiliyor…';
+        try {
+          const res = await app.syncFromLocalServer();
+          localStatus.textContent = 'Güncellendi — sayfa yenileniyor…';
+          window.setTimeout(() => window.location.reload(), 600);
+        } catch (err) {
+          localStatus.textContent = 'Çekilemedi: ' + (err?.message || err);
+          localPublishBtn.disabled = false;
+          localSyncBtn.disabled = false;
+        }
+      });
+      localPublishBtn.hidden = true;
+      localSyncBtn.hidden = true;
+      cardLocal.append(
+        makeHint('Stüdyoda yaptığınız tüm özelleştirmeler (tema, renk, yazı, görsel, proje, menü, form...) tek tıkla GitHub deposuna kaydedilir ve herkese açık site 1-2 dakika içinde güncellenir. Kayıt sırasında önce yayın paketi derlenir, ardından sızıntı/SEO/boyut denetimi çalışır; hata olursa yayın geri alınır. Yönetim paneli, düzenleme araçları ve bu düğmeler herkese açık yayına hiç girmez.'),
+        makeBtnRow([localPublishBtn, localSyncBtn]),
+        localStatus
+      );
+      root.append(cardLocal);
+      (async () => {
+        let info = null;
+        try { info = app.getLocalStudioStatus ? await app.getLocalStudioStatus() : null; } catch (_) { info = null; }
+        if (!localStatus.isConnected) return; // panel bu arada yeniden çizildiyse eski DOM'u güncelleme
+        if (info && info.ok) {
+          localReady = true;
+          localPublishBtn.hidden = false;
+          localPublishBtn.disabled = false;
+          localSyncBtn.hidden = false;
+          localSyncBtn.disabled = false;
+          if (localPublishNotice) {
+            localStatus.textContent = localPublishNotice;
+            return;
+          }
+          localStatus.textContent = 'Hazır: ' + String(info.remote || 'GitHub deposu') + ' (' + String(info.branch || 'main') + ')' + (info.pendingChanges ? ' · yayin/ klasöründe henüz gönderilmemiş değişiklik var' : '') + '. Değişiklikleriniz "Yayına Kaydet" ile depoya işlenir.';
+        } else {
+          localStatus.textContent = 'Yerel yayın sunucusu bulunamadı (file:// ya da düz sunucu). Tek tıkla yayın için kök klasörde "npm run studio" çalıştırıp http://localhost:8788 adresini açın. Alternatif: aşağıdaki GitHub anahtarı yöntemi veya elle indirme.';
+        }
+      })();
+
+      const cardPub = makeCard('Elle Yayınlama & Yedek (İsteğe Bağlı)');
       const cCfg = st.contact || {};
       const cMode = cCfg.deliveryMode || 'mailto';
       const cEndpoint = String(cCfg.endpointUrl || '').trim();
@@ -1493,8 +1577,8 @@
         publishWarnings.push('Web3Forms erişim anahtarı boş veya geçersiz; yayınlanan sitede ön görüşme formu gönderilemez.');
       }
       cardPub.append(
-        makeHint(`Yaptığınız tüm değişiklikler şu an bu tarayıcıda güvende (${app.formatBytes(stats.totalBytes)}). Bu yönetim sayfası ve stüdyo yalnızca sizdedir. Siteyi ziyaretçilere açmak için değişiklikleri yayin/site-data.js dosyasına kaydedin, yayın paketini derleyin; ardından yalnızca yayin/ klasörünü Netlify Drop, Cloudflare Pages veya GitHub Pages'e yükleyin.`),
-        makeBtn('1. site-data.js Kaydet / İndir (yayin/site-data.js)', 'st-btn is-primary', () => app.saveOrDownloadSiteDataJs()),
+        makeHint(`Yaptığınız tüm değişiklikler bu tarayıcıda taslak olarak güvende (${app.formatBytes(stats.totalBytes)}). Normalde yukarıdaki "Yayına Kaydet" düğmesini kullanın; bu bölüm yedek almak veya elle yayınlamak içindir.`),
+        makeBtn('1. site-data.js Kaydet / İndir (yayin/site-data.js)', 'st-btn', () => app.saveOrDownloadSiteDataJs()),
         makeHint('Kaydedilen veya indirilen "site-data.js" dosyasını proje klasörünüzdeki yayin/site-data.js dosyasının üzerine yazın. Yayın paketinde stüdyo, düzenleme araçları ve yönetici girişi bulunmaz; ziyaretçiler sitenizi yalnızca gezer.'),
         makeHint('2. Proje klasöründe "npm run build" komutunu çalıştırın. Bu komut yayin/site-data.js dosyanızı koruyarak HTML meta etiketlerini, proje sayfalarını, sitemap.xml, robots.txt, 404 sayfasını, güvenlik başlıklarını ve optimize görselleri yeniden üretir.'),
         makeBtn('3. yayin/index.html Önizlemesini Aç', 'st-btn', () => window.open('yayin/index.html', '_blank', 'noopener')),
@@ -1514,7 +1598,7 @@
       let ghBranch = ghCfg.branch;
       let ghToken = '';
       let ghHasToken = Boolean(ghCfg.hasToken);
-      const cardGh = makeCard('GitHub Pages\'e Tek Tıkla Yayınla');
+      const cardGh = makeCard('GitHub Pages\'e Yayınla — Erişim Anahtarı Yöntemi (Alternatif)');
       const ghTokenField = makeInputField('GitHub Erişim Anahtarı — Fine-grained PAT (yalnızca bu tarayıcıda saklanır)', '', (v) => { ghToken = v; });
       const ghTokenInput = ghTokenField.querySelector('input');
       if (ghTokenInput) {

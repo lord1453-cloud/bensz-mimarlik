@@ -9,6 +9,7 @@
     "build:html": "node scripts/build-public-site.cjs",
     "serve": "node scripts/serve.cjs yayin 8787",
     "serve:root": "node scripts/serve.cjs . 8788",
+    "studio": "node scripts/studio-server.cjs",
     "verify": "node scripts/verify-build.cjs"
   },
   "devDependencies": {

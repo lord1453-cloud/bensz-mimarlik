@@ -145,6 +145,36 @@
     "sourceBytes": 553223,
     "sourceMtime": 1798118002064
   },
+  "hero-pavilion.jpg": {
+    "width": 1344,
+    "height": 756,
+    "widths": [
+      480,
+      768,
+      1024,
+      1344
+    ],
+    "avif": {
+      "480": "assets/optimized/hero-pavilion-480.avif",
+      "768": "assets/optimized/hero-pavilion-768.avif",
+      "1024": "assets/optimized/hero-pavilion-1024.avif",
+      "1344": "assets/optimized/hero-pavilion-1344.avif"
+    },
+    "webp": {
+      "480": "assets/optimized/hero-pavilion-480.webp",
+      "768": "assets/optimized/hero-pavilion-768.webp",
+      "1024": "assets/optimized/hero-pavilion-1024.webp",
+      "1344": "assets/optimized/hero-pavilion-1344.webp"
+    },
+    "jpg": {
+      "480": "assets/optimized/hero-pavilion-480.jpg",
+      "768": "assets/optimized/hero-pavilion-768.jpg",
+      "1024": "assets/optimized/hero-pavilion-1024.jpg",
+      "1344": "assets/optimized/hero-pavilion-1344.jpg"
+    },
+    "sourceBytes": 691441,
+    "sourceMtime": 1798118002039
+  },
   "project-aegean-courtyard.jpg": {
     "width": 1152,
     "height": 864,

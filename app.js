@@ -3039,6 +3039,54 @@
     };
   }
 
+  /* --- Yerel stüdyo sunucusu (npm run studio -> http://localhost:8788) -------
+     Tek tıkla yayın: stüdyodaki güncel içerik yayin/site-data.js olarak
+     doğrulanır, yayin/ paketi derlenir, doğrulanır ve GitHub deposuna
+     commit + push edilir. Bu kodlar yalnızca kök stüdyoda bulunur; herkese
+     açık pakete hiçbir zaman girmez. */
+  async function getLocalStudioStatus() {
+    if (IS_PUBLIC_SITE) return null;
+    if (!/^https?:$/.test(window.location.protocol)) return null;
+    try {
+      const res = await fetch('/__studio/status', { cache: 'no-store' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.ok ? data : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function publishViaLocalServer(opts = {}) {
+    if (IS_PUBLIC_SITE) throw new Error('Yayınlanmış sitede yayınlama kapalıdır.');
+    const content = buildSiteDataJsContent();
+    const res = await fetch('/__studio/publish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ siteDataJs: content, message: String(opts.message || '').slice(0, 100) })
+    });
+    let data = {};
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok || !data.ok) throw new Error(data.error || `Yayın hatası (${res.status})`);
+    hasUnpublishedDraft = false;
+    document.dispatchEvent(new CustomEvent('bensz:state-changed'));
+    showToast(data.unchanged ? 'Yayın zaten güncel — yeni değişiklik yok.' : 'Yayına kaydedildi — GitHub Pages 1-2 dakika içinde güncellenir.');
+    return data;
+  }
+
+  async function syncFromLocalServer() {
+    if (IS_PUBLIC_SITE) throw new Error('Yayınlanmış sitede kapalıdır.');
+    const res = await fetch('/__studio/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    let data = {};
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok || !data.ok) throw new Error(data.error || `GitHub'dan çekilemedi (${res.status})`);
+    return data;
+  }
+
   async function importFullJson(file) {
     if (IS_PUBLIC_SITE) throw new Error('Yayınlanmış sitede içe aktarma kapalıdır.');
     const text = await file.text();
@@ -3326,6 +3374,9 @@
     saveGitHubPublishConfig,
     clearGitHubPublishToken,
     publishToGitHub,
+    getLocalStudioStatus,
+    publishViaLocalServer,
+    syncFromLocalServer,
     resetToDefaults,
     resolveSrc,
     slugifyTr,

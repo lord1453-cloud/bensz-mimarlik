@@ -519,7 +519,7 @@ function buildProjectPage(p, ctx) {
   const canonical = `${baseUrl}/proje/${slug}/`;
   const title = `${p.title} — ${state.site.name || 'Bensz Mimarlık'}`;
   const desc = projectSummary(p) || `${p.title} proje dosyası — Bensz Mimarlık.`;
-  const coverKey = String(p.coverImg || '').split('/').pop();
+  const coverKey = String(p.coverImg || 'assets/hero-pavilion.jpg').split('/').pop().toLowerCase();
   const coverEntry = ctx.manifest[coverKey];
   const dir = 'assets/optimized';
   const coverImg = coverEntry
@@ -855,23 +855,38 @@ const STALE_PUBLIC_FILES = [
   'assets/draft-plan.svg', 'assets/hero-pavilion.jpg', 'assets/placeholder.svg'
 ];
 
-function purgeStale(activeSlugs) {
+function purgeStale(activeSlugs, manifest) {
   if (CHECK_ONLY) return;
   let removed = 0;
+  // DİKKAT: bu liste YAYIN (yayin/) içindeki eski dosyaları hedefler; kök klasördeki
+  // kaynak dosyalara (assets/hero-pavilion.jpg gibi) asla dokunulmaz.
   for (const rel of STALE_PUBLIC_FILES) {
-    const p = abs(...rel.split('/'));
+    const p = path.join(OUT, ...rel.split('/'));
     if (fs.existsSync(p)) {
       fs.rmSync(p, { force: true });
       removed += 1;
     }
   }
-  // artik yayinlanmayan slug'lara ait eski statik sayfalar
-  const root = abs('proje');
-  if (fs.existsSync(root)) {
-    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+  // Manifest'te kayıtlı JPG/PNG kaynaklarının ham kopyaları yayında kullanılmaz
+  // (hepsi optimize AVIF/WebP/JPG varyantlarıyla sunulur); yayin/assets içinden kaldırılır.
+  const outAssets = path.join(OUT, 'assets');
+  if (manifest && fs.existsSync(outAssets)) {
+    for (const f of fs.readdirSync(outAssets)) {
+      if (!/\.(jpe?g|png)$/i.test(f)) continue;
+      if (!manifest[f.toLowerCase()]) continue;
+      const p = path.join(outAssets, f);
+      if (!fs.statSync(p).isFile()) continue;
+      fs.rmSync(p, { force: true });
+      removed += 1;
+    }
+  }
+  // artik yayinlanmayan slug'lara ait eski statik sayfalar (yayin/proje altında)
+  const outProjects = path.join(OUT, 'proje');
+  if (fs.existsSync(outProjects)) {
+    for (const entry of fs.readdirSync(outProjects, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       if (activeSlugs && activeSlugs.has(entry.name)) continue;
-      fs.rmSync(path.join(root, entry.name), { recursive: true, force: true });
+      fs.rmSync(path.join(outProjects, entry.name), { recursive: true, force: true });
       removed += 1;
     }
   }
@@ -888,7 +903,8 @@ const FORBIDDEN = [
   'setEditMode', 'LEGACY_TEXT_KEY', 'LEGACY_IMG_KEY', 'setImageSlotValue',
   'initInlineEditor', 'initSecretStudioTriggers', 'buildCleanExportPayload',
   'exportFullJson', 'buildSiteDataJsContent', 'saveOrDownloadSiteDataJs',
-  'importFullJson', 'resetToDefaults', 'openStudio', 'BenszOwnerGate', 'BenszStudio'
+  'importFullJson', 'resetToDefaults', 'openStudio', 'BenszOwnerGate', 'BenszStudio',
+  'publishViaLocalServer', 'getLocalStudioStatus', 'syncFromLocalServer', '/__studio/'
 ];
 
 function checkLeak(relPath, content) {
@@ -927,7 +943,7 @@ function main() {
   const stamp = Date.now().toString(36).slice(-6);
   const stampDate = new Date().toISOString().slice(0, 10);
   const baseUrl = siteBaseUrl(site, stamp);
-  purgeStale(new Set(projects.map((p) => p.slug)));
+  purgeStale(new Set(projects.map((p) => p.slug)), manifest);
 
   const ogRel = pickOgImage(site, manifest);
   const ogAbs = absUrl(baseUrl, ogRel);
