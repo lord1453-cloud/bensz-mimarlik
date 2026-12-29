@@ -3354,6 +3354,10 @@
       navigateTo,
       getCurrentProjectId: () => currentProjectId,
       getCurrentRoute: () => currentRoute || 'ana-sayfa',
+      refresh: () => {
+        applyThemeAndTokens();
+        renderAll({ preserveProject: true });
+      },
       resolveSrc,
       escapeHtml,
       formatBytes

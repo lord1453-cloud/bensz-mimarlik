@@ -26,15 +26,18 @@ Depo ayarlarında **Settings → Pages → Build and deployment → Source: GitH
 6. **Çıkış** düğmesi tokenı ve otomatik kayıt tercihini oturumdan siler. Sekmeyi kapatmak da oturumu temizler. Şüpheli durumda tokenı GitHub ayarlarından iptal edin.
 7. Tokenı sohbet, ekran görüntüsü veya commit içine koymayın.
 
-## Mini CMS kullanımı
+## Görsel mini CMS kullanımı
 
-- Sol sütunda **Bölümler**, **İçerik Blokları** ve **Projeler** kartları bulunur. Kartın solundaki tutamaçtan sürükleyerek sıralamayı değiştirebilirsiniz.
-- **Yeni Blok/Proje Ekle** düğmesi yeni bir içerik bloğu veya proje kartı oluşturur.
-- Sağ sütunda yalnızca seçtiğiniz kartın başlık, alt başlık, açıklama, görsel ve görünürlük alanları açılır. Bölümlerde menü etiketi de düzenlenebilir.
-- **Görsel alanı:** JPG, JPEG, PNG veya WebP dosyalarını sürükleyip bırakın ya da tıklayıp seçin. Dosya `images/` klasörüne yüklenir ve yolu karta otomatik yazılır. Sınır 5 MB'tır.
+Yönetim ekranı iki bölümlüdür: solda sitenin canlı önizlemesi, sağda seçili öğenin düzenleme formu bulunur.
+
+- **Doğrudan düzenleme:** **Düzenleme Modu** açıkken önizlemede bir fotoğrafa, başlığa, açıklamaya, proje kartına, galeri görseline, moodboard kartına veya menü öğesine tıklayın. İlgili form sağda açılır.
+- **Canlı önizleme:** Formda yaptığınız değişiklikler kaydetmeyi beklemeden önizlemeye anında yansır. Üstteki sayfa sekmeleriyle Ana Sayfa, Projeler, Visual, Atölye, Hakkında ve Ön Görüşme sayfaları arasında geçebilirsiniz.
+- **Gezinme modu:** Düzenleme Modu kapatıldığında önizleme ziyaretçi gibi kullanılabilir; bağlantılar ve galeri çalışır.
+- **Proje detayı:** Proje formundaki **Proje detay sayfasını aç** düğmesiyle moodboard kartlarını ve teknik bilgileri önizleyip düzenleyebilirsiniz.
+- **Görsel alanı:** Formdaki alana JPG, JPEG, PNG veya WebP dosyalarını sürükleyip bırakın ya da tıklayıp seçin. Dosya `images/` klasörüne yüklenir, yolu karta otomatik yazılır ve önizlemede hemen görünür. Sınır 5 MB'tır.
+- **Yapı & Sıralama sekmesi:** Bölüm, içerik bloğu ve proje kartlarını sürükleyerek sıralayın. **Yeni Blok/Proje Ekle** düğmesiyle yeni içerik ekleyin; eklenen blok ana sayfada, proje kartı projeler bölümünde görünür. Blok ve projeler silinebilir; bölümler sabit menü yapısını korur.
 - **Otomatik Kayıt** açıkken değişiklikten kısa süre sonra GitHub'a commit atılır. Kapalıyken **Kaydet ve Yayınla** düğmesini kullanın.
 - Durum çubuğu `Kaydediliyor…`, `GitHub'a gönderildi, yayın 10–30 saniye içinde güncellenir.` ve hata mesajlarını gösterir.
-- Silme işlemi yalnızca blok ve proje kartlarında vardır; bölümler sabit menü yapısını korur.
 
 ## İçerik alanları
 
