@@ -104,6 +104,8 @@ function runStaticChecks() {
   assert(fs.existsSync(path.join(root, 'index.php')), 'PHP yayın yönlendirme dosyası mevcut');
   assert(fs.existsSync(path.join(root, 'admin', 'login.php')), 'Yönetici oturum açma sayfası mevcut');
   assert(fs.existsSync(path.join(root, 'admin', 'upload.php')), 'Yönetici görsel yükleme sayfası mevcut');
+  assert(fs.existsSync(path.join(root, 'admin', 'index.html')), 'Statik GitHub Pages yönetim ekranı mevcut');
+  assert(fs.existsSync(path.join(root, 'admin', 'admin.js')), 'Statik mini CMS JavaScript dosyası mevcut');
   assert(fs.existsSync(path.join(root, 'data', 'icerik.json')), 'JSON içerik kaynağı mevcut');
   assert(fs.existsSync(path.join(root, 'yayin', 'index.php')), 'PHP yayın katmanı mevcut');
 
@@ -167,6 +169,8 @@ function runStaticChecks() {
     ['Yayın HTML noindex taşımıyor', pubHtml, /name="robots"\s+content="noindex/],
     ['Yayın HTML baked state taşımıyor', pubHtml, /id="bensz-baked-state"/],
     ['Yayın HTML build marker taşımıyor', pubHtml, /@(?:private|seo|scripts|lcp-preload)[:|-]/],
+    ['Yayın HTML JSON verisini script dosyasından okumuyor', pubHtml, /<script[^>]+src="site-data\.js"/],
+    ['Yayın HTML yönetim bağlantısı taşımıyor', pubHtml, /href=["'][^"']*admin\//i],
     ['Yayın JS editör kodu taşımıyor', pubJs, /initInlineEditor|buildCleanExportPayload|function setEditMode/],
     ['Yayın JS localStorage draft yazmıyor', pubJs, /localStorage\.setItem\(DRAFT_KEY|localStorage\.setItem\(LEGACY_(?:TEXT|IMG)_KEY/],
     ['Yayın JS gizli depolama anahtarı taşımıyor', pubJs, /bensz-draft-v2|bensz-studio-mode|bensz-baked-state|bensz-private-state|bensz-legacy-v2-migrated/],
@@ -187,6 +191,7 @@ function runStaticChecks() {
     const m = source.match(re);
     assert(!m, name, m ? `bulundu: ${m[0].slice(0, 70)}` : '');
   }
+  assert(/data\/icerik\.json/.test(pubJs), 'Yayın uygulaması data/icerik.json üzerinden veri alıyor');
 
   /* --- Ana sayfa SEO/OG/JSON-LD --------------------------------- */
   if (pubHtml) {

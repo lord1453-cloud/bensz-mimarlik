@@ -24,15 +24,6 @@ jobs:
       - name: Depoyu al
         uses: actions/checkout@v4
 
-      - name: PHP 8.2 kur
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-          extensions: curl, fileinfo
-
-      - name: PHP sözdizimini denetle
-        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
-
       - name: Node 20 kur
         uses: actions/setup-node@v4
         with:
@@ -48,10 +39,14 @@ jobs:
       - name: GitHub Pages ayarlari
         uses: actions/configure-pages@v5
 
-      - name: Yalnızca statik yayın dosyalarını hazırla
+      - name: Statik site ve mini CMS paketini hazırla
         run: |
-          mkdir -p pages-output
+          mkdir -p pages-output/admin pages-output/data pages-output/images
           cp -R yayin/. pages-output/
+          cp data/icerik.json pages-output/data/icerik.json
+          cp admin/index.html admin/admin.js admin/admin.css pages-output/admin/
+          if [ -d images ]; then cp -R images/. pages-output/images/; fi
+          rm -f pages-output/site-data.js
           find pages-output -type f \( -name '*.php' -o -name '.htaccess' \) -delete
 
       - name: Statik paketi yükle

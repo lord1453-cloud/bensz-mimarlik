@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Bensz Mimarlık · Yönetim</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js" integrity="sha384-HZZ/fukV+9G8gwTNjN7zQDG0Sp7MsZy5DDN6VfY3Be7V9dvQpEpR2jF2HlyFUUjU" crossorigin="anonymous"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main id="loginView" class="login-shell">
+    <section class="login-card">
+      <a class="brand" href="../"><span class="brand-icon">B</span><span><b>BENSZ MİMARLIK</b><small>İÇERİK STÜDYOSU</small></span></a>
+      <p class="eyebrow">YETKİLİ GİRİŞİ</p>
+      <h1>Yayın stüdyosuna giriş</h1>
+      <p class="muted">GitHub Fine-grained Personal Access Token’ınız yalnızca bu tarayıcı sekmesinin oturumunda tutulur.</p>
+      <form id="loginForm" class="login-form">
+        <label for="githubToken">GitHub token</label>
+        <input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…" required>
+        <button class="button primary" type="submit">Depoya bağlan</button>
+      </form>
+      <p id="loginStatus" class="status-line" role="status"></p>
+      <details class="guide">
+        <summary>Yönetim Paneline Nasıl Giriş Yapılır?</summary>
+        <ol>
+          <li>GitHub’da profil fotoğrafınız → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b> yolunu izleyin.</li>
+          <li><b>Resource owner</b> olarak <code>lord1453-cloud</code> seçin; <b>Repository access</b> alanında yalnızca <code>bensz-mimarlik</code> deposunu işaretleyin.</li>
+          <li><b>Repository permissions → Contents</b> için yalnızca <b>Read and write</b> verin. Metadata izni otomatik olarak Read-only olmalı.</li>
+          <li>Tokenı oluşturup bir kez gösterildiğinde kopyalayın, bu giriş alanına yapıştırın. Tokenı dosyaya, koda veya mesaja koymayın.</li>
+          <li>Çıkış düğmesi tokenı <code>sessionStorage</code>’dan siler. Sekmeyi kapatınca tarayıcı oturumu da temizlenir. Token GitHub hesabı ayarlarından istediğiniz zaman iptal edilebilir.</li>
+        </ol>
+        <p>Bu panel GitHub API’ye doğrudan bağlanır. Kaydetme işlemi <code>data/icerik.json</code> dosyasına commit atar; GitHub Actions Pages yayınını oluşturur.</p>
+      </details>
+    </section>
+  </main>
+
+  <div id="cmsView" class="cms-shell" hidden>
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-icon">B</span><span><b>BENSZ MİMARLIK</b><small>YAYIN STÜDYOSU</small></span></a>
+      <div class="topbar-actions">
+        <label class="auto-save"><input id="autoSaveToggle" type="checkbox"><span class="switch"></span><span>Otomatik Kayıt</span></label>
+        <span id="connectionStatus" class="connection"><i></i> Depo bağlı</span>
+        <button id="publishButton" class="button primary" type="button">Kaydet ve Yayınla</button>
+        <button id="logoutButton" class="button quiet" type="button">Çıkış</button>
+      </div>
+    </header>
+    <div id="statusBar" class="status-bar" role="status">İçerik yükleniyor…</div>
+    <main class="cms-layout">
+      <aside class="left-column">
+        <div class="column-heading"><div><span class="eyebrow">SÜRÜKLE · SIRALA</span><h2>İçerik yapısı</h2></div></div>
+        <section class="list-section">
+          <div class="list-heading"><span>BÖLÜMLER</span><span class="list-count" id="sectionCount">0</span></div>
+          <div id="sectionsList" class="sortable-list" data-kind="sections"></div>
+        </section>
+        <section class="list-section">
+          <div class="list-heading"><span>İÇERİK BLOKLARI</span><span class="list-count" id="blockCount">0</span></div>
+          <div id="blocksList" class="sortable-list" data-kind="blocks"></div>
+        </section>
+        <section class="list-section">
+          <div class="list-heading"><span>PROJELER</span><span class="list-count" id="projectCount">0</span></div>
+          <div id="projectsList" class="sortable-list" data-kind="projects"></div>
+        </section>
+        <div class="add-menu-wrap">
+          <button id="addItemButton" class="button add-button" type="button">＋ Yeni Blok/Proje Ekle</button>
+          <div id="addMenu" class="add-menu" hidden>
+            <button type="button" data-add-kind="block">Yeni içerik bloğu</button>
+            <button type="button" data-add-kind="project">Yeni proje kartı</button>
+          </div>
+        </div>
+      </aside>
+      <section id="editorColumn" class="right-column">
+        <div id="emptyEditor" class="empty-editor"><span class="empty-icon">↖</span><h2>Düzenlemek için bir kart seçin</h2><p>Soldaki bölüm, blok veya proje kartına tıklayın. Sıralamayı sürükleyerek değiştirebilirsiniz.</p></div>
+        <form id="itemForm" class="item-editor" hidden>
+          <div class="editor-heading"><div><span id="selectedType" class="eyebrow">PROJE</span><h1 id="selectedTitle">İçerik düzenle</h1></div><button id="deleteItemButton" class="delete-button" type="button" hidden>Sil</button></div>
+          <input type="hidden" id="selectedKind">
+          <input type="hidden" id="selectedId">
+          <div id="menuLabelField" class="field" hidden><label for="menuLabel">Menüde görünen ad</label><input id="menuLabel" type="text" maxlength="80"></div>
+          <div class="field"><label for="titleField">Başlık</label><input id="titleField" type="text" maxlength="180" required></div>
+          <div class="field"><label for="subtitleField">Alt başlık</label><input id="subtitleField" type="text" maxlength="180"></div>
+          <div class="field"><label for="descriptionField">Açıklama</label><textarea id="descriptionField" rows="7" maxlength="5000"></textarea></div>
+          <div id="imageField" class="field"><label>Görsel</label><div id="dropzone" class="dropzone" tabindex="0"><input id="imageFile" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden><div id="dropzoneEmpty" class="dropzone-empty"><span class="drop-icon">⇧</span><strong>Görseli buraya bırakın</strong><span>veya dosya seçmek için tıklayın · JPG, PNG, WebP · en fazla 5 MB</span><button id="chooseImageButton" type="button" class="button quiet">Dosya seç</button></div><img id="imagePreview" alt="Seçili görsel önizlemesi" hidden></div><label class="field-label" for="imagePathField">Görsel yolu</label><input id="imagePathField" type="text" placeholder="images/ornek.webp"></div>
+          <label class="visibility-row"><input id="visibleField" type="checkbox"><span class="switch"></span><span><b>Yayında görünür</b><small>Kapatılırsa ziyaretçilere gösterilmez.</small></span></label>
+          <div id="formStatus" class="form-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -155,6 +155,7 @@
             <span class="gallery-drag-hint" id="galleryDragHint">sağa doğru kaydırın veya sürükleyin →</span>
           </div>
         </section>
+        <section class="home-custom-blocks" id="homeCustomBlocks" aria-label="Ek içerik blokları" hidden></section>
       </div>
     </section>
 
@@ -173,7 +174,7 @@
 
       <div class="projects-grid-wrap" id="projectsGridWrap" hidden>
         <div class="projects-grid-header">
-          <h1 class="editorial-heading">PROJELER DİZİNİ</h1>
+          <div class="projects-grid-heading"><h1 class="editorial-heading" id="projectsGridTitle">PROJELER DİZİNİ</h1><p class="editorial-body" id="projectsGridSubtitle"></p><p class="editorial-body" id="projectsGridDescription"></p></div>
           <span class="micro-label" id="projectsGridCount">6 PROJE</span>
         </div>
         <div class="projects-directory-grid" id="projectsDirectoryGrid"></div>
@@ -386,7 +387,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="site-defaults.js"></script>
-<script src="site-data.js"></script>
 <script src="image-manifest.js"></script>
 <script src="app.js" defer></script>
   <script>window.BENSZ_PUBLIC_SITE = true;</script>

@@ -4,12 +4,7 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^yayin/proje/([a-z0-9-]+)/?$ yayin/project.php?slug=$1 [L,QSA]
-  RewriteRule ^yayin/index\.html$ yayin/index.php [R=302,L]
-  RewriteRule ^admin/?$ admin/index.php [L]
-</IfModule>
-
-<IfModule mod_rewrite.c>
+  RewriteRule ^admin/?$ admin/index.html [L]
   RewriteCond %{REQUEST_URI} !/yayin/ [NC]
   RewriteRule ^(app\.js|studio\.js|studio\.css|owner-auth\.js|site-defaults\.js|site-data\.js)$ - [F,L]
-  RewriteRule ^data/ - [F,L]
 </IfModule>

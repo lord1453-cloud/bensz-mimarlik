@@ -1,73 +1,63 @@
-# Bensz Mimarlık — GitHub Pages + PHP Yönetim
+# Bensz Mimarlık — GitHub Pages ve Statik Mini CMS
 
-## Katmanlar ve çalışma akışı
+## Yapı
 
-- Ziyaretçilerin gördüğü site GitHub Pages'te kalır. Pages yalnızca statik HTML/CSS/JS sunar; PHP çalıştırmaz.
-- Yönetim paneli `/admin/` PHP ile çalışır. Yerel denemede Laragon, çevrimiçi yönetimde PHP destekli ayrı bir hosting kullanılır.
-- İçerik tek kaynak olarak `data/icerik.json` dosyasına kaydedilir.
-- Yönetici hesabı ve GitHub erişim anahtarı yalnızca PHP sunucusundaki `admin/config.local.php` dosyasında tutulur; bu dosya Git'e girmez.
-- **Kaydet** yalnızca PHP sunucusundaki `data/icerik.json` dosyasını günceller. **GitHub’a pushla ve yayınla** düğmesi içeriği JSON’a kaydeder ve `data/icerik.json` ile GitHub Pages'in kullandığı `yayin/site-data.js` dosyalarını tek commit ile gönderir. `pages.yml` workflow'u `npm run build` çalıştırır ve yalnızca statik `yayin/` içeriğini Pages'e dağıtır.
-- Yüklenen fotoğraflar hem PHP sunucusunun `yayin/assets/uploads/` klasörüne hem GitHub deposuna eklenir. Actions build'i tamamlanınca Pages'te kullanılabilir.
+- Ziyaretçi sayfası `yayin/index.html`, içerikleri `data/icerik.json` dosyasından tarayıcıda `fetch` ile okur. Yayın katmanında düzenleme düğmesi, yönetim bağlantısı veya editör scripti bulunmaz.
+- Yönetim ekranı `admin/index.html`, `admin/admin.js` ve `admin/admin.css` dosyalarından oluşur. PHP, veritabanı veya sunucu oturumu gerekmez.
+- Panel, GitHub REST API ile `data/icerik.json` dosyasını doğrudan `main` dalına commit eder. Görseller `images/` klasörüne Base64 olarak yüklenir.
+- GitHub Actions her push sonrası statik yayın paketini oluşturur ve GitHub Pages'e dağıtır. Yayın güncellemesi genellikle 10–30 saniye sürer.
 
-## İlk kurulum — XAMPP veya Laragon
+## GitHub Pages adresleri
 
-1. XAMPP için depoyu `C:\xampp\htdocs\bensz-mimarlik` içine alın; Laragon için `www` altına koyun. Apache'yi başlatın; PHP 8+ ve `curl`, `fileinfo`, JSON eklentileri etkin olmalı. `upload_max_filesize=6M`, `post_max_size=7M` ayarlayın ve Apache'yi yeniden başlatın. `.htaccess`/`mod_rewrite` desteği açık olmalı.
-2. Güçlü, benzersiz ve en az 8 karakterli yönetici parolası için proje terminalinde hash aracını çalıştırın; parolayı komut satırına koymayın:
+Yayın açıldıktan sonra:
 
-   ```sh
-   php scripts/generate-password-hash.php
-   ```
+- Site: `https://lord1453-cloud.github.io/bensz-mimarlik/`
+- Yönetim: `https://lord1453-cloud.github.io/bensz-mimarlik/admin/`
 
-3. `admin/config.local.php` oluşturun ve hash'i buraya koyun:
+Depo ayarlarında **Settings → Pages → Build and deployment → Source: GitHub Actions** seçili olmalıdır.
 
-   ```php
-   <?php
-   return [
-       'username' => 'admin',
-       'password_hash' => 'HASH_CIKTISINI_BURAYA_YAPISTIRIN',
-       'github_owner' => 'lord1453-cloud',
-       'github_repo' => 'bensz-mimarlik',
-       'github_branch' => 'main',
-       'github_token' => 'GITHUB_FINE_GRAINED_TOKEN',
-   ];
-   ```
+## Yönetim paneline giriş
 
-4. GitHub'da bu depo için fine-grained Personal Access Token oluşturun. Repository access yalnızca `bensz-mimarlik` olsun ve **Contents: Read and write** izni verin. Token'ı koda, tarayıcıya veya `yayin/` içine koymayın; sadece yukarıdaki yerel/hosting yapılandırmasında saklayın. Token üretmeden önce depo ayarlarının bu yetkiyi desteklediğini kontrol edin.
-5. Yerel site: `http://localhost/bensz-mimarlik/`. Yönetim paneli: `http://localhost/bensz-mimarlik/admin/`. Klasör adınız farklıysa URL'yi ona göre değiştirin.
-6. İlk PHP isteği, mevcut `yayin/site-data.js` içindeki mevcut metinleri, altı proje kartını, galerileri ve görsel yollarını `data/icerik.json` dosyasına bir kere aktarır. Bundan sonra JSON yönetim kaynağıdır.
+1. GitHub'da **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token** bölümüne gidin.
+2. **Resource owner:** `lord1453-cloud`; **Repository access:** yalnızca `bensz-mimarlik` seçin.
+3. **Repository permissions → Contents:** `Read and write` verin. Metadata izni otomatik olarak Read-only kalır.
+4. Tokenı oluşturup kopyalayın; `/admin/` ekranındaki giriş alanına yapıştırın.
+5. Token yalnızca `sessionStorage` içinde saklanır. Kaynak dosyalara, `localStorage`'a veya yayına yazılmaz.
+6. **Çıkış** düğmesi tokenı ve otomatik kayıt tercihini oturumdan siler. Sekmeyi kapatmak da oturumu temizler. Şüpheli durumda tokenı GitHub ayarlarından iptal edin.
+7. Tokenı sohbet, ekran görüntüsü veya commit içine koymayın.
 
-## Studio paneli
+## Mini CMS kullanımı
 
-`/admin/` artık iki bölmeli görsel stüdyodur: bir tarafta oturumunuza özel çalışan site önizlemesi, diğer tarafta tüm JSON şemasından oluşturulan ayar denetçisi bulunur. Önizlemede desteklenen başlık, proje kartı, galeri, Visual ve Atölye öğelerine tıklayınca karşılık gelen ayar seçilir. Arama kutusu; metin, renk, görsel yolu, tasarım, menü, proje ve galeri alanlarını bulur. Listelerde öğe ekleme, silme ve sıralama kontrolleri vardır. Masaüstü/mobil önizleme düğmeleri de bulunur.
+- Sol sütunda **Bölümler**, **İçerik Blokları** ve **Projeler** kartları bulunur. Kartın solundaki tutamaçtan sürükleyerek sıralamayı değiştirebilirsiniz.
+- **Yeni Blok/Proje Ekle** düğmesi yeni bir içerik bloğu veya proje kartı oluşturur.
+- Sağ sütunda yalnızca seçtiğiniz kartın başlık, alt başlık, açıklama, görsel ve görünürlük alanları açılır. Bölümlerde menü etiketi de düzenlenebilir.
+- **Görsel alanı:** JPG, JPEG, PNG veya WebP dosyalarını sürükleyip bırakın ya da tıklayıp seçin. Dosya `images/` klasörüne yüklenir ve yolu karta otomatik yazılır. Sınır 5 MB'tır.
+- **Otomatik Kayıt** açıkken değişiklikten kısa süre sonra GitHub'a commit atılır. Kapalıyken **Kaydet ve Yayınla** düğmesini kullanın.
+- Durum çubuğu `Kaydediliyor…`, `GitHub'a gönderildi, yayın 10–30 saniye içinde güncellenir.` ve hata mesajlarını gösterir.
+- Silme işlemi yalnızca blok ve proje kartlarında vardır; bölümler sabit menü yapısını korur.
 
-Değişiklikler önce yalnızca yönetici oturumundaki önizlemeye gider; ziyaretçilere veya GitHub Pages'e otomatik yayın yapılmaz. **Taslağı kaydet** sunucudaki JSON'ı kaydeder; **GitHub'a pushla ve yayınla** ayrı bir commit ile canlı yayını başlatır.
+## İçerik alanları
 
-## Yönetim ve yayın
+- `site.htmlTitle`, `site.metaDescription`: sayfa başlığı ve açıklaması
+- `home.conceptTitle`, `home.conceptBody`: ana sayfa tanıtımı
+- `site.navItems`: üst menü sırası ve görünürlüğü
+- `blocks`: ana sayfada yayınlanan serbest içerik blokları
+- `projects`: proje kartları; sıralama proje dizininde ve kolajda kullanılır
+- `assets`, `visual`, `atolye`: galeri içerikleri
+- `design`: renk ve tipografi değerleri
 
-1. `/admin/` adresinde `config.local.php` içindeki kullanıcı adı ve parola ile oturum açın. Kayıt sayfası yoktur.
-2. Önizlemeyi tıklayarak ya da ayar denetçisi/arama alanlarını kullanarak içerik ve tasarımı düzenleyin. İstenirse gelişmiş JSON görünümünü açın; form gönderilirken JSON doğrulanır.
-3. **Kaydet** yalnızca PHP sunucusundaki taslağı günceller. Canlıya göndermeye hazır olduğunuzda **GitHub’a pushla ve yayınla** düğmesine basın; güncel formu kaydeder ve `data/icerik.json` ile `yayin/site-data.js` dosyalarını tek commit ile GitHub'a yollar.
-4. Görsel yüklemesi JPG, JPEG, PNG veya WebP ve en fazla 5 MB kabul eder. GitHub ayarları varsa görsel de depoya gönderilir. Panelin gösterdiği `assets/uploads/...` yolunu JSON'daki ilgili `src`/`portraitSrc` alanına ekleyip ardından **GitHub’a pushla ve yayınla** düğmesine basın.
-5. GitHub Actions başarılı olduğunda Pages yayını genellikle 1–2 dakika içinde yenilenir. Depodaki **Actions** sekmesinden `GitHub Pages'e herkese acik siteyi dagit` workflow'unun durumunu kontrol edin.
+## Yayın paketi ve güvenlik
 
-Yaygın JSON alanları:
+- Pages workflow'u `data/icerik.json`, `admin/index.html`, `admin/admin.js`, `admin/admin.css` ve `images/` klasörünü statik pakete ekler.
+- Yayın paketinde PHP dosyaları, `.htaccess` dosyaları ve eski `site-data.js` bulunmaz.
+- Görsel yükleme uzantı ve MIME kontrolünden geçer. İçerik GitHub'a gönderilmeden önce paneldeki veri doğrulanır.
+- Token yalnızca GitHub API yetkisine sahip olduğu depoya yazabilir. Fine-grained token kullanın ve yalnızca gerekli izni verin.
 
-- Başlık: `site.htmlTitle`
-- Ana sayfa: `home.conceptTitle`, `home.conceptBody`
-- Renkler: `design.bg`, `design.ink`, `design.accent`
-- Proje kartları: `projects` dizisi
-- Hakkında: `about.headline`, `about.paragraphs`
-- Galeriler: `assets`, `visual`, `atolye`
+## Yerel deneme
 
-GitHub token ayarlanmamışsa panel yalnızca o PHP sunucusuna kaydeder ve bunu açıkça bildirir; GitHub Pages değişmez. PHP panelini çevrimiçi kullanacaksanız PHP dosyalarını PHP destekli bir hosting/subdomain'e kurun, `config.local.php` ve `data/` klasörünü koruyun. GitHub Pages üzerindeki `/admin/` URL'si çalışmaz; Pages PHP çalıştırmadığı için yönetim adresi PHP hostunuzun adresidir.
+Statik dosyaları herhangi bir yerel web sunucusuyla açabilirsiniz:
 
-## Güvenlik ve yedek
+- XAMPP: proje `C:\xampp\htdocs\bensz-mimarlik` içindeyse site `http://localhost/bensz-mimarlik/yayin/`, yönetim `http://localhost/bensz-mimarlik/admin/` adresinde açılır.
+- PHP gerekmez; yönetim ekranı da GitHub API'ye tarayıcıdan bağlanır.
 
-- Oturum sunucu tarafındadır; parola `password_hash()`/`password_verify()` ile denetlenir. Oturum yenilenir, hatalı giriş denemeleri sınırlandırılır.
-- Yönetim formları CSRF token kullanır. PHP çıktıları `htmlspecialchars()` ile kaçışlanır; içerik script içine güvenli JSON kodlamasıyla eklenir.
-- `data/`, yönetici yapılandırması ve PHP yardımcı dosyaları HTTP'den korunur. Yükleme klasöründe PHP çalıştırılmaz.
-- `data/icerik.json`, `yayin/assets/uploads/` ve GitHub commit geçmişini yedekleyin. Üretimde HTTPS kullanın.
-
-## Eski yerel editör ve statik araçlar
-
-Eski `studio.js`/`owner-auth.js` editörü artık yayın veya PHP CMS akışında kullanılmaz. Eski Node build hattı Pages'in statik paketini üretmek içindir; yönetim verisinin kaynağı `data/icerik.json`, Pages'in build girdisi ise CMS'in GitHub'a eşitlediği `yayin/site-data.js` dosyasıdır.
+`npm run build` yayın paketini üretir, `npm run verify` statik güvenlik ve içerik kontrollerini çalıştırır.

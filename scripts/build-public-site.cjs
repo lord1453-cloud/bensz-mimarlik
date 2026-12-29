@@ -193,8 +193,16 @@ function loadSharedDefaults() {
 }
 
 function loadOwnerData(defaults) {
-  const file = path.join(OUT, 'site-data.js');
+  const jsonFile = abs('data', 'icerik.json');
   const fallback = JSON.parse(JSON.stringify(defaults.DEFAULT_SITE_DATA));
+  if (fs.existsSync(jsonFile)) {
+    const source = JSON.parse(fs.readFileSync(jsonFile, 'utf8'));
+    if (!source || typeof source !== 'object' || !source.site || !Array.isArray(source.projects)) {
+      throw new Error('data/icerik.json semasi gecersiz');
+    }
+    return { data: deepMerge(fallback, source), created: false };
+  }
+  const file = path.join(OUT, 'site-data.js');
   if (!fs.existsSync(file)) return { data: fallback, created: true };
   const box = {};
   try {
@@ -435,7 +443,6 @@ function buildIndexHtml({ headBlock, scriptsBlock }) {
 function publicScriptsBlock() {
   return [
     '<script src="site-defaults.js"></script>',
-    '<script src="site-data.js"></script>',
     '<script src="image-manifest.js"></script>',
     '<script src="app.js" defer></script>'
   ].join('\n');
@@ -636,7 +643,13 @@ function securityHeaders(csp) {
     '/assets/*',
     '  Cache-Control: public, max-age=604800',
     '',
+    '/images/*',
+    '  Cache-Control: public, max-age=604800',
+    '',
     '/site-data.js',
+    '  Cache-Control: no-cache',
+    '',
+    '/data/icerik.json',
     '  Cache-Control: no-cache',
     '',
     '/image-manifest.js',
@@ -989,11 +1002,11 @@ function main() {
     "object-src 'none'",
     "frame-ancestors 'none'",
     "form-action 'self' https: data:",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://formspree.io https://api.web3forms.com",
+    "connect-src 'self' https://formspree.io https://api.web3forms.com https://api.github.com",
     "manifest-src 'self'"
   ].join('; ');
 
@@ -1011,10 +1024,7 @@ function main() {
   outputs.set('sitemap.xml', sitemapXml(baseUrl, builtProjects, pages));
   for (const p of builtProjects) outputs.set(`proje/${p.slug}/index.html`, p.html);
 
-  /* ---- 8) site-data.js (owner dosyasi) + site-defaults.js + favicon ---- */
-  const siteDataJs = fs.existsSync(path.join(OUT, 'site-data.js'))
-    ? fs.readFileSync(path.join(OUT, 'site-data.js'), 'utf8')
-    : `/* Bensz Mimarlık — yayına hazır veri. Düzenleme yapmayin:studio'da "Yayımla" ile uretilir. */\nwindow.BENSZ_PUBLISHED_DATA = ${JSON.stringify(state, null, 2)};\n`;
+  const siteDataJs = `window.BENSZ_PUBLISHED_DATA = ${JSON.stringify(state, null, 2)};\n`;
 
   if (CHECK_ONLY && created) {
     console.error('[build] HATA: yayin/site-data.js yok — once yayin akisini tamamlayin.');

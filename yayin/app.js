@@ -380,12 +380,19 @@
   }
 
   async function initializeState() {
-    const publishedRaw = (window.BENSZ_PUBLISHED_DATA && typeof window.BENSZ_PUBLISHED_DATA === 'object')
+    let publishedRaw = (window.BENSZ_PUBLISHED_DATA && typeof window.BENSZ_PUBLISHED_DATA === 'object')
       ? window.BENSZ_PUBLISHED_DATA
       : null;
 
-    // Herkese açık yayın paketi yalnızca yayınlanmış veriyi okur; tarayıcı taslaklarına / eski yerel düzenlemelere asla bakmaz.
     if (IS_PUBLIC_SITE) {
+      if (!publishedRaw) {
+        try {
+          const dataPath = window.location.pathname.includes('/yayin/') ? '../data/icerik.json' : 'data/icerik.json';
+          const response = await fetch(dataPath, { cache: 'no-store' });
+          if (response.ok) publishedRaw = await response.json();
+        } catch (_) {
+        }
+      }
       siteState = publishedRaw ? hydrateState(publishedRaw) : deepClone(DEFAULT_SITE_DATA);
       if (!siteState.projects.some((p) => p.id === currentProjectId) && siteState.projects.length) {
         currentProjectId = siteState.projects[0].id;
@@ -397,7 +404,9 @@
 
   function hydrateState(raw) {
     const target = deepClone(DEFAULT_SITE_DATA);
+    target.blocks = [];
     if (!raw || typeof raw !== 'object') return target;
+    if (Array.isArray(raw.blocks)) target.blocks = deepClone(raw.blocks);
 
     if (raw.updatedAt) target.updatedAt = raw.updatedAt;
     if (raw.site) {
@@ -631,6 +640,7 @@
     renderHeaderAndFooter();
     renderHome();
     renderHomeGallery();
+    renderCustomBlocks();
     renderProjectsPage();
     if (opts.preserveProject && document.getElementById('view-proje-detay')?.classList.contains('is-active')) {
       renderProjectDetail(currentProjectId, { preserveSlider: true });
@@ -670,16 +680,12 @@
     const navEl = document.getElementById('headerNav');
     if (navEl) {
       const visibleItems = (s.navItems || []).filter((item) => item.visible !== false);
-      const regular = visibleItems.filter((item) => !item.isCta);
-      const ctas = visibleItems.filter((item) => item.isCta);
-
       const navParts = [];
-      regular.forEach((item, idx) => {
-        if (idx > 0) navParts.push('<span class="nav-sep" aria-hidden="true">/</span>');
-        navParts.push(renderNavAnchor(item, 'nav-link'));
-      });
-      ctas.forEach((item) => {
-        navParts.push(renderNavAnchor(item, 'btn-consult'));
+      let previousWasRegular = false;
+      visibleItems.forEach((item) => {
+        if (!item.isCta && previousWasRegular) navParts.push('<span class="nav-sep" aria-hidden="true">/</span>');
+        navParts.push(renderNavAnchor(item, item.isCta ? 'btn-consult' : 'nav-link'));
+        previousWasRegular = !item.isCta;
       });
       if (s.showVisitorThemeToggle) {
         const sym = visitorThemeMode === 'alt' ? '☀' : '◐';
@@ -914,6 +920,23 @@
     }
   }
 
+  function renderCustomBlocks() {
+    const host = document.getElementById('homeCustomBlocks');
+    if (!host) return;
+    const blocks = (siteState.blocks || []).filter((block) => block.visible !== false);
+    host.hidden = blocks.length === 0;
+    host.innerHTML = blocks.map((block, index) => `
+      <article class="home-custom-block ${block.image ? 'has-image' : ''}" data-block-index="${index}">
+        <div class="home-custom-copy">
+          ${block.subtitle ? `<span class="micro-label">${escapeHtml(block.subtitle)}</span>` : ''}
+          <h2 class="editorial-heading">${sanitizeRichHtml(block.title || '')}</h2>
+          <div class="editorial-body">${sanitizeRichHtml(block.description || '')}</div>
+        </div>
+        ${block.image ? `<figure>${responsivePicture(block.image, { alt: block.title || '', loading: 'lazy', sizes: '(max-width: 760px) 94vw, 44vw' })}</figure>` : ''}
+      </article>
+    `).join('');
+  }
+
   /* ------------------------------------------------------------------------
      10. Home Horizontal Gallery
      ------------------------------------------------------------------------ */
@@ -1020,7 +1043,13 @@
     const gridWrap = document.getElementById('projectsGridWrap');
     const dirGrid = document.getElementById('projectsDirectoryGrid');
     const gridCount = document.getElementById('projectsGridCount');
+    const gridTitle = document.getElementById('projectsGridTitle');
+    const gridSubtitle = document.getElementById('projectsGridSubtitle');
+    const gridDescription = document.getElementById('projectsGridDescription');
 
+    if (gridTitle) gridTitle.innerHTML = sanitizeRichHtml(pp.title || 'PROJELER DİZİNİ');
+    if (gridSubtitle) gridSubtitle.innerHTML = sanitizeRichHtml(pp.subtitle || '');
+    if (gridDescription) gridDescription.innerHTML = sanitizeRichHtml(pp.description || '');
     const mode = pp.layoutMode || 'collage';
     const showCollage = mode === 'collage' || mode === 'both';
     const showGrid = mode === 'grid' || mode === 'both';
@@ -1045,6 +1074,9 @@
       canvas.classList.toggle('is-placing-mode', isProjectsPlacingMode);
       const slots = pp.slots || [];
       canvas.innerHTML = slots.map((slot, idx) => {
+        const linkedProject = (siteState.projects || []).find((project) => project.id === slot.projectId);
+        if (linkedProject && linkedProject.visible === false) return '';
+        const slotSrc = linkedProject?.coverImg || slot.src;
         const cls = ['pc-item'];
         if (slot.isPlan) cls.push('is-plan');
         if (slot.grayscale) cls.push('is-grayscale');
@@ -1059,7 +1091,7 @@
             tabindex="0"
             role="button"
             aria-label="${escapeHtml(slot.label)} proje sayfasını aç">
-            ${responsivePicture(slot.src, { alt: slot.label, sizes: '(max-width: 820px) 70vw, 34vw' })}
+            ${responsivePicture(slotSrc, { alt: slot.label, sizes: '(max-width: 820px) 70vw, 34vw' })}
             <span class="pc-item-label">${escapeHtml(slot.label)}</span>
             ${isProjectsPlacingMode ? `<span class="collage-coord-badge">${Math.round(slot.x)}%, ${Math.round(slot.y)}% · ${Math.round(slot.w)}×${Math.round(slot.h)}</span><span class="collage-resize-handle" data-resize-slot="${idx}" title="Boyutlandır">↘</span>` : ''}
           </figure>
@@ -2404,6 +2436,9 @@
         const id = src.slice(8);
         return siteState.media?.[id]?.dataUrl || '';
       }
+      if (typeof src === 'string' && src.startsWith('images/') && window.location.pathname.includes('/yayin/')) {
+        return `../${src}`;
+      }
       return src;
     },
     async importFile(file, opts = { maxDim: 1600, quality: 0.85 }) {
@@ -2509,7 +2544,11 @@
   };
 
   function resolveSrc(src) {
-    return MediaEngine.resolveSrc(src);
+    const resolved = MediaEngine.resolveSrc(src);
+    if (typeof resolved === 'string' && resolved.startsWith('images/') && window.location.pathname.includes('/yayin/')) {
+      return '../' + resolved;
+    }
+    return resolved;
   }
 
   function getImageManifestEntry(src) {
