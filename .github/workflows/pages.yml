@@ -1,7 +1,5 @@
 name: GitHub Pages'e herkese acik siteyi dagit
 
-# Yalnizca yayin/ klasoru yayinlanir. Kok klasordeki ozel yonetim studyosu
-# (index.html, studio.js, owner-auth.js) GitHub Pages'e HICBIR ZAMAN cikmaz.
 on:
   push:
     branches: [main]
@@ -26,6 +24,15 @@ jobs:
       - name: Depoyu al
         uses: actions/checkout@v4
 
+      - name: PHP 8.2 kur
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl, fileinfo
+
+      - name: PHP sözdizimini denetle
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
       - name: Node 20 kur
         uses: actions/setup-node@v4
         with:
@@ -35,16 +42,22 @@ jobs:
       - name: Bagimliliklari kur
         run: npm ci
 
-      - name: Yayin paketini derle (site-data.js ve gorseller korunur)
+      - name: Yayin paketini derle
         run: npm run build
 
       - name: GitHub Pages ayarlari
         uses: actions/configure-pages@v5
 
-      - name: yayin/ klasorunu paketle
+      - name: Yalnızca statik yayın dosyalarını hazırla
+        run: |
+          mkdir -p pages-output
+          cp -R yayin/. pages-output/
+          find pages-output -type f \( -name '*.php' -o -name '.htaccess' \) -delete
+
+      - name: Statik paketi yükle
         uses: actions/upload-pages-artifact@v3
         with:
-          path: yayin
+          path: pages-output
 
       - name: GitHub Pages'e dagit
         id: deployment

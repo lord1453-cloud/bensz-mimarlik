@@ -1,4 +1,6 @@
-# Bensz Mimarlık — 30 Mimarlık Sitesi Analizi, Renk Raporu ve Ücretsiz Yayınlama Kılavuzu
+# Bensz Mimarlık — 30 Mimarlık Sitesi Analizi ve Renk Raporu
+
+> Bu dosyanın eski statik yayın talimatları artık geçerli değildir. Güncel PHP yönetim + GitHub Pages yayın akışı için `YONETIM_VE_YAYIN.md` dosyasını izleyin. GitHub Pages yalnızca `yayin/` içeriğini yayımlar; PHP yönetimi ayrı bir PHP sunucusunda çalışır.
 
 **Hazırlanma Tarihi:** 2026  
 **Proje Klasörü:** `bensz mimarlık`  

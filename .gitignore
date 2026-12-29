@@ -5,6 +5,11 @@ node_modules/
 .env.*
 *.local
 
+# Yönetici parolası ve çalışma dosyaları
+admin/config.local.php
+data/*.tmp
+data/*.bak
+
 # loglar
 *.log
 npm-debug.log*

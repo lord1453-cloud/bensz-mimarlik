@@ -2,7 +2,7 @@
   "name": "bensz-mimarlik",
   "version": "1.0.0",
   "private": true,
-  "description": "Bensz Mimarlık — özel yönetim stüdyosu ve herkese açık statik yayın paketi",
+  "description": "Bensz Mimarlık — PHP yönetim CMS'i ve GitHub Pages statik yayını",
   "scripts": {
     "assets": "node scripts/optimize-assets.cjs",
     "build": "node scripts/optimize-assets.cjs && node scripts/build-public-site.cjs",

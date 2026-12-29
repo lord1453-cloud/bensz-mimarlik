@@ -403,21 +403,21 @@ const PRIVATE_MARKERS = [
 ];
 
 function buildIndexHtml({ headBlock, scriptsBlock }) {
-  let html = read('index.html');
+  let html = read('templates/public-index.html');
 
   for (const prefix of PRIVATE_MARKERS) {
     html = removeMarkerRegions(html, prefix);
   }
 
-  if (!findMarkerPairs(html, '@seo').length) {
-    throw new Error('index.html @seo marker blogu bulunamadi');
+  const hasSeoMarker = findMarkerPairs(html, '@seo').length > 0;
+  const hasScriptsMarker = findMarkerPairs(html, '@scripts').length > 0;
+  if (hasSeoMarker !== hasScriptsMarker) {
+    throw new Error('Yayin sablonunda SEO ve scripts markerlari birlikte bulunmali');
   }
-  if (!findMarkerPairs(html, '@scripts').length) {
-    throw new Error('index.html @scripts marker blogu bulunamadi');
+  if (hasSeoMarker) {
+    html = replaceMarkerRegions(html, '@seo', () => headBlock);
+    html = replaceMarkerRegions(html, '@scripts', () => scriptsBlock);
   }
-
-  html = replaceMarkerRegions(html, '@seo', () => headBlock);
-  html = replaceMarkerRegions(html, '@scripts', () => scriptsBlock);
   /* LCP preloadu public surumde buildHead uretiyor; sabit satiri kaldir */
   html = html.replace(/^[ \t]*<!--\s*@lcp-preload\b[^\n]*-->\r?\n?/m, '');
 
@@ -426,7 +426,9 @@ function buildIndexHtml({ headBlock, scriptsBlock }) {
   }
 
   /* Public mod bayragi (inline): app.js bunu okur */
-  html = html.replace('</body>', '  <script>window.BENSZ_PUBLIC_SITE = true;</script>\n</body>');
+  if (!html.includes('window.BENSZ_PUBLIC_SITE')) {
+    html = html.replace('</body>', '  <script>window.BENSZ_PUBLIC_SITE = true;</script>\n</body>');
+  }
   return html;
 }
 

@@ -98,20 +98,14 @@ function runStaticChecks() {
   }
 
   const rootHtml = readIf(path.join(root, 'index.html'));
-  assert(/site-defaults\.js/.test(rootHtml), 'Kök index.html site-defaults.js yüklüyor');
-  assert(
-    /<!--\s*@seo:start\b/.test(rootHtml) && /<!--\s*@seo:end\b/.test(rootHtml),
-    'Kök index.html SEO build markerları taşıyor',
-    'template markeri bulunamadi'
-  );
-  for (const marker of [
-    '@private:dock-start',
-    '@private:studio-css-start',
-    '@private:studio-js-start',
-    '@lcp-preload',
-  ]) {
-    assert(rootHtml.includes(marker), `Kök index.html markeri: ${marker}`);
-  }
+  assert(/index\.php/.test(rootHtml), 'Kök index.html PHP yayın girişine yönlendiriyor');
+  assert(!/(owner-auth\.js|studio\.js|studio\.css)/i.test(rootHtml), 'Kök index.html yönetim kodu taşımıyor');
+  assert(!existsRel('admin/login.php'), 'Yönetim sayfası yayın klasörüne kopyalanmıyor');
+  assert(fs.existsSync(path.join(root, 'index.php')), 'PHP yayın yönlendirme dosyası mevcut');
+  assert(fs.existsSync(path.join(root, 'admin', 'login.php')), 'Yönetici oturum açma sayfası mevcut');
+  assert(fs.existsSync(path.join(root, 'admin', 'upload.php')), 'Yönetici görsel yükleme sayfası mevcut');
+  assert(fs.existsSync(path.join(root, 'data', 'icerik.json')), 'JSON içerik kaynağı mevcut');
+  assert(fs.existsSync(path.join(root, 'yayin', 'index.php')), 'PHP yayın katmanı mevcut');
 
   /* --- Yayın klasörü dosya seti --------------------------------- */
   const requiredYayin = [
