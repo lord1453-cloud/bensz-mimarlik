@@ -9,9 +9,9 @@
 - **Kaydet** yalnızca PHP sunucusundaki `data/icerik.json` dosyasını günceller. **GitHub’a pushla ve yayınla** düğmesi içeriği JSON’a kaydeder ve `data/icerik.json` ile GitHub Pages'in kullandığı `yayin/site-data.js` dosyalarını tek commit ile gönderir. `pages.yml` workflow'u `npm run build` çalıştırır ve yalnızca statik `yayin/` içeriğini Pages'e dağıtır.
 - Yüklenen fotoğraflar hem PHP sunucusunun `yayin/assets/uploads/` klasörüne hem GitHub deposuna eklenir. Actions build'i tamamlanınca Pages'te kullanılabilir.
 
-## İlk kurulum — Laragon
+## İlk kurulum — XAMPP veya Laragon
 
-1. Projeyi Laragon `www` dizinine koyun; Apache ve PHP 8+ başlatın. PHP'de `curl`, `fileinfo` ve JSON eklentileri etkin olmalı; `upload_max_filesize` değerini en az `6M`, `post_max_size` değerini en az `7M` yapın. Apache'de `.htaccess`/`mod_rewrite` açık olmalı.
+1. XAMPP için depoyu `C:\xampp\htdocs\bensz-mimarlik` içine alın; Laragon için `www` altına koyun. Apache'yi başlatın; PHP 8+ ve `curl`, `fileinfo`, JSON eklentileri etkin olmalı. `upload_max_filesize=6M`, `post_max_size=7M` ayarlayın ve Apache'yi yeniden başlatın. `.htaccess`/`mod_rewrite` desteği açık olmalı.
 2. Güçlü, benzersiz ve en az 8 karakterli yönetici parolası için proje terminalinde hash aracını çalıştırın; parolayı komut satırına koymayın:
 
    ```sh
@@ -36,10 +36,16 @@
 5. Yerel site: `http://localhost/bensz-mimarlik/`. Yönetim paneli: `http://localhost/bensz-mimarlik/admin/`. Klasör adınız farklıysa URL'yi ona göre değiştirin.
 6. İlk PHP isteği, mevcut `yayin/site-data.js` içindeki mevcut metinleri, altı proje kartını, galerileri ve görsel yollarını `data/icerik.json` dosyasına bir kere aktarır. Bundan sonra JSON yönetim kaynağıdır.
 
+## Studio paneli
+
+`/admin/` artık iki bölmeli görsel stüdyodur: bir tarafta oturumunuza özel çalışan site önizlemesi, diğer tarafta tüm JSON şemasından oluşturulan ayar denetçisi bulunur. Önizlemede desteklenen başlık, proje kartı, galeri, Visual ve Atölye öğelerine tıklayınca karşılık gelen ayar seçilir. Arama kutusu; metin, renk, görsel yolu, tasarım, menü, proje ve galeri alanlarını bulur. Listelerde öğe ekleme, silme ve sıralama kontrolleri vardır. Masaüstü/mobil önizleme düğmeleri de bulunur.
+
+Değişiklikler önce yalnızca yönetici oturumundaki önizlemeye gider; ziyaretçilere veya GitHub Pages'e otomatik yayın yapılmaz. **Taslağı kaydet** sunucudaki JSON'ı kaydeder; **GitHub'a pushla ve yayınla** ayrı bir commit ile canlı yayını başlatır.
+
 ## Yönetim ve yayın
 
 1. `/admin/` adresinde `config.local.php` içindeki kullanıcı adı ve parola ile oturum açın. Kayıt sayfası yoktur.
-2. Panelde hızlı alanları veya gelişmiş JSON bölümünü düzenleyin. Form gönderilirken JSON doğrulanır.
+2. Önizlemeyi tıklayarak ya da ayar denetçisi/arama alanlarını kullanarak içerik ve tasarımı düzenleyin. İstenirse gelişmiş JSON görünümünü açın; form gönderilirken JSON doğrulanır.
 3. **Kaydet** yalnızca PHP sunucusundaki taslağı günceller. Canlıya göndermeye hazır olduğunuzda **GitHub’a pushla ve yayınla** düğmesine basın; güncel formu kaydeder ve `data/icerik.json` ile `yayin/site-data.js` dosyalarını tek commit ile GitHub'a yollar.
 4. Görsel yüklemesi JPG, JPEG, PNG veya WebP ve en fazla 5 MB kabul eder. GitHub ayarları varsa görsel de depoya gönderilir. Panelin gösterdiği `assets/uploads/...` yolunu JSON'daki ilgili `src`/`portraitSrc` alanına ekleyip ardından **GitHub’a pushla ve yayınla** düğmesine basın.
 5. GitHub Actions başarılı olduğunda Pages yayını genellikle 1–2 dakika içinde yenilenir. Depodaki **Actions** sekmesinden `GitHub Pages'e herkese acik siteyi dagit` workflow'unun durumunu kontrol edin.

@@ -3293,6 +3293,23 @@
   // Herkese açık yayın paketinde yalnızca salt-okunur ziyaretçi API'si açığa çıkar;
   // commit/undo/export/publish gibi düzenleme yetenekleri erişilebilir olmaz.
   if (IS_PUBLIC_SITE) {
+    /* @public:strip-start */
+    if (window.BENSZ_ADMIN_PREVIEW === true) {
+      window.addEventListener('message', (event) => {
+        if (event.source !== window.parent || event.origin !== window.location.origin || event.data?.type !== 'bensz-preview-update') return;
+        if (!event.data.content || typeof event.data.content !== 'object') return;
+        siteState = hydrateState(event.data.content);
+        if (!siteState.projects.some((project) => project.id === currentProjectId)) {
+          currentProjectId = siteState.projects[0]?.id || '';
+        }
+        applyThemeAndTokens();
+        renderAll({ preserveProject: true });
+        navigateTo(normalizeRoute(currentRoute), { replaceHistory: true });
+        document.dispatchEvent(new CustomEvent('bensz:preview-updated'));
+      });
+    }
+    /* @public:strip-end */
+
     window.BenszApp = {
       getState: () => siteState,
       navigateTo,

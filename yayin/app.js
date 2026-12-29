@@ -2716,6 +2716,7 @@
   // Herkese açık yayın paketinde yalnızca salt-okunur ziyaretçi API'si açığa çıkar;
   // commit/undo/export/publish gibi düzenleme yetenekleri erişilebilir olmaz.
   if (IS_PUBLIC_SITE) {
+
     window.BenszApp = {
       getState: () => siteState,
       navigateTo,
