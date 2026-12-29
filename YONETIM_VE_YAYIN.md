@@ -12,7 +12,7 @@
 ## İlk kurulum — Laragon
 
 1. Projeyi Laragon `www` dizinine koyun; Apache ve PHP 8+ başlatın. PHP'de `curl`, `fileinfo` ve JSON eklentileri etkin olmalı; `upload_max_filesize` değerini en az `6M`, `post_max_size` değerini en az `7M` yapın. Apache'de `.htaccess`/`mod_rewrite` açık olmalı.
-2. Güçlü, benzersiz ve en az 12 karakterli yönetici parolası için proje terminalinde hash aracını çalıştırın; parolayı komut satırına koymayın:
+2. Güçlü, benzersiz ve en az 8 karakterli yönetici parolası için proje terminalinde hash aracını çalıştırın; parolayı komut satırına koymayın:
 
    ```sh
    php scripts/generate-password-hash.php

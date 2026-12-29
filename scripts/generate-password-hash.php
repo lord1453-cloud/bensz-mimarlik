@@ -13,8 +13,8 @@ if (!is_string($password)) {
     exit(1);
 }
 $password = rtrim($password, "\r\n");
-if (strlen($password) < 12 || trim($password) === '') {
-    fwrite(STDERR, "Parola en az 12 karakter olmalı.\n");
+if (strlen($password) < 8 || trim($password) === '') {
+    fwrite(STDERR, "Parola en az 8 karakter olmalı.\n");
     exit(1);
 }
 
